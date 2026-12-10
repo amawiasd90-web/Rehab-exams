@@ -1,0 +1,2006 @@
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c3b3a">
+<title>منصة أرحابا للاختبارات الإلكترونية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0f766e;--primary-dark:#0b514d;--primary-soft:#e8f5f2;--navy:#102f3e;--gold:#d6a34a;--gold-soft:#fff7e6;--ink:#172b36;--muted:#667983;--line:#dfe7ea;--surface:#fff;--background:#f4f7f8;--danger:#c64242;--danger-soft:#fff0f0;--warning:#c47718;--success:#16836b;--success-soft:#eaf8f2;--shadow-sm:0 2px 10px rgba(16,47,62,.05);--shadow:0 14px 40px rgba(16,47,62,.09);--shadow-lg:0 24px 70px rgba(16,47,62,.16);--radius:18px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;color:var(--ink);background:var(--background);line-height:1.65;-webkit-font-smoothing:antialiased}
+body.modal-open{overflow:hidden}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin-top:0}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.container{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.btn{min-height:44px;border:1px solid transparent;border-radius:12px;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;transition:.18s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible,.icon-btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(15,118,110,.2);outline-offset:2px}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 7px 18px rgba(15,118,110,.2)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-light:hover{border-color:#bdcccf;background:#fbfcfc}
+.btn-soft{background:var(--primary-soft);color:var(--primary-dark)}
+.btn-gold{background:var(--gold);color:#212019}
+.btn-danger{background:var(--danger-soft);color:var(--danger)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-lg{min-height:52px;padding:13px 24px;font-size:16px;border-radius:14px}
+.btn-sm{min-height:36px;padding:7px 12px;font-size:12px;border-radius:9px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--muted);display:inline-grid;place-items:center;transition:.18s}
+.icon-btn:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-soft)}
+.topbar{height:78px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;backdrop-filter:blur(16px)}
+.topbar-inner{height:100%;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;min-width:max-content}
+.brand-mark{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--primary),#134e4a);box-shadow:0 8px 20px rgba(15,118,110,.2);position:relative}
+.brand-mark:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.24);border-radius:10px}
+.brand-mark .icon{width:26px;height:26px}
+.brand-title{font-weight:900;font-size:16px;color:var(--navy)}
+.brand-subtitle{font-size:11px;color:var(--muted)}
+.main-nav{display:flex;align-items:center;gap:4px;margin-inline:auto}
+.nav-link{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:10px;font-weight:700;font-size:13px}
+.nav-link:hover,.nav-link.active{color:var(--primary);background:var(--primary-soft)}
+.header-actions{display:flex;gap:8px}
+.hero-wrap{padding:30px 0 20px}
+.hero{border-radius:28px;overflow:hidden;position:relative;color:#fff;background:radial-gradient(circle at 12% 10%,rgba(54,181,157,.23),transparent 32%),radial-gradient(circle at 88% 85%,rgba(214,163,74,.13),transparent 28%),linear-gradient(125deg,#102f3e,#0d4644 70%,#0d5a50);box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:36px 36px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:46px 48px;min-height:370px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:#d5eee8;font-size:12px;font-weight:700;margin-bottom:17px}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#72d6bd;box-shadow:0 0 0 4px rgba(114,214,189,.12)}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.3;margin-bottom:14px;font-weight:900}
+.hero h1 span{color:#8bd9c7}
+.hero-description{color:#c4d7dc;max-width:620px;font-size:16px;margin-bottom:25px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn-light{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(255,255,255,.18)}
+.hero-note{display:flex;align-items:center;gap:8px;color:#a9c2c9;font-size:12px;margin-top:20px}
+.hero-visual{position:relative;padding:16px 4px}
+.exam-preview-card{background:rgba(255,255,255,.98);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 28px 60px rgba(0,0,0,.24);transform:rotate(-1.3deg)}
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.status-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;background:var(--success-soft);color:var(--success);font-size:11px;font-weight:800}
+.status-badge.draft{background:var(--gold-soft);color:var(--warning)}
+.status-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.preview-school{font-size:11px;color:var(--muted);text-align:left}
+.exam-preview-card h3{color:var(--navy);font-size:20px;margin-bottom:5px}
+.preview-meta{color:var(--muted);font-size:13px;margin-bottom:20px}
+.preview-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.preview-metric{background:#f4f7f8;padding:11px 6px;border-radius:12px;text-align:center}
+.preview-metric strong{display:block;color:var(--navy);font-size:19px}
+.preview-metric span{font-size:10px;color:var(--muted)}
+.mini-question{border:1px solid var(--line);border-radius:14px;padding:14px}
+.mini-question-head{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}
+.mini-question p{font-weight:700;font-size:13px;margin-bottom:10px}
+.mini-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mini-option{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-option.selected{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:800}
+.floating-result{position:absolute;left:-16px;bottom:-4px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow-lg);border:1px solid var(--line);transform:rotate(1.3deg)}
+.floating-result-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:var(--success-soft);color:var(--success)}
+.floating-result strong{display:block;font-size:13px}
+.floating-result span{display:block;color:var(--muted);font-size:10px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 0 24px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-sm)}
+.stat-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary)}
+.stat-icon.gold{background:var(--gold-soft);color:var(--warning)}
+.stat-icon.blue{background:#edf4fb;color:#34729c}
+.stat-icon.red{background:var(--danger-soft);color:var(--danger)}
+.stat-value{font-size:23px;line-height:1.2;font-weight:900;color:var(--navy)}
+.stat-label{color:var(--muted);font-size:12px}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.75fr);gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.card-pad{padding:24px}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.card-title{display:flex;align-items:center;gap:11px}
+.card-title-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);flex:0 0 auto}
+.card-title h2,.card-title h3{margin:0;color:var(--navy);font-size:18px}
+.card-title p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.save-state{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;padding-top:6px}
+.save-state.dirty{color:var(--warning)}
+.save-state.saved{color:var(--success)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.field-label{display:block;font-size:12px;font-weight:800;color:#3e5560;margin-bottom:6px}
+.required{color:var(--danger)}
+.input,.textarea,.select{width:100%;border:1px solid #d8e2e5;background:#fbfcfc;color:var(--ink);border-radius:11px;padding:11px 13px;transition:.18s;font-size:14px}
+.input{min-height:45px}
+.textarea{resize:vertical;min-height:90px;line-height:1.7}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.08);outline:none}
+.input-hint{color:var(--muted);font-size:10px;margin-top:4px}
+.settings-divider{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin:3px 0}
+.toggles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;grid-column:1/-1}
+.toggle-item{border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fbfcfc;cursor:pointer}
+.toggle-copy strong{display:block;font-size:12px}
+.toggle-copy span{display:block;color:var(--muted);font-size:10px}
+.switch{position:relative;width:39px;height:22px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch-track{position:absolute;inset:0;border-radius:99px;background:#d4dfe2;transition:.2s}
+.switch-track:after{content:"";position:absolute;width:16px;height:16px;top:3px;right:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.switch input:checked+.switch-track{background:var(--primary)}
+.switch input:checked+.switch-track:after{transform:translateX(-17px)}
+.form-actions{display:flex;align-items:center;gap:9px;margin-top:20px;flex-wrap:wrap}
+.share-card{position:sticky;top:98px}
+.qr-box{width:188px;height:188px;border:1px solid var(--line);border-radius:17px;background:#fff;display:grid;place-items:center;margin:4px auto 14px;padding:10px;position:relative}
+.qr-box img,.qr-box canvas{max-width:100%;height:auto!important;border-radius:5px}
+.qr-placeholder{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+.qr-placeholder .icon{width:42px;height:42px;margin:0 auto 8px;color:#9aabb1}
+.share-link-wrap{position:relative}
+.share-link-wrap .input{padding-left:45px;direction:ltr;text-align:left;font-size:11px;color:var(--muted)}
+.share-link-wrap .icon-btn{position:absolute;left:4px;top:4px;width:37px;height:37px;border:0}
+.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.share-actions .btn-open-exam{grid-column:1/-1}
+.share-note{border-radius:11px;background:#f4f8f8;padding:10px 12px;color:var(--muted);font-size:11px;margin-top:14px;display:flex;gap:8px}
+.share-note.warn{background:var(--gold-soft);color:#825f1f;border:1px solid #eadab4}
+.share-note .icon{width:17px;height:17px;margin-top:2px}
+.questions-section,.results-section{margin-top:20px}
+.questions-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.question-count-pill{background:#f0f4f5;color:var(--muted);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700}
+.question-list{display:grid;gap:14px}
+.question-editor{border:1px solid var(--line);border-radius:15px;padding:18px;background:#fcfdfd}
+.question-editor:focus-within{border-color:#9fc7c0;box-shadow:0 5px 18px rgba(15,118,110,.05)}
+.question-editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.question-number-label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:900;color:var(--navy)}
+.question-number-badge{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--navy);color:#fff;font-size:12px}
+.question-editor-actions{display:flex;align-items:center;gap:8px}
+.points-input{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px}
+.points-input input{width:58px;min-height:34px;padding:5px 8px;text-align:center}
+.delete-question{color:var(--danger)}
+.question-text-input{min-height:70px;background:#fff;font-weight:600}
+.options-editor{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.option-editor{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:7px 9px}
+.option-editor.is-correct{border-color:#82bcae;background:var(--success-soft)}
+.correct-radio{width:18px;height:18px;accent-color:var(--success);flex:0 0 auto;cursor:pointer}
+.option-letter{width:27px;height:27px;border-radius:8px;background:#f0f4f5;color:var(--muted);display:grid;place-items:center;font-size:11px;font-weight:900;flex:0 0 auto}
+.is-correct .option-letter{background:var(--success);color:#fff}
+.option-editor .input{border:0;background:transparent;min-height:34px;padding:4px;box-shadow:none!important}
+.correct-hint{font-size:10px;color:var(--success);font-weight:800;white-space:nowrap}
+.question-editor-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:10px;color:var(--muted)}
+.add-question{width:100%;border:1.5px dashed #b9cbc8;background:#f8fbfb;color:var(--primary);border-radius:14px;min-height:53px;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800}
+.add-question:hover{background:var(--primary-soft);border-color:var(--primary)}
+.empty-state{text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.empty-state .icon{width:38px;height:38px;margin:0 auto 8px;color:#a3b4ba}
+.tools-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;margin-top:20px}
+.omr-card{background:linear-gradient(145deg,#fff,#fbf8f0);border-color:#e8dfca}
+.omr-illustration{display:flex;gap:15px;align-items:center;margin:16px 0}
+.paper-icon{width:65px;height:80px;border:1px solid #dcd5c5;border-radius:7px;background:#fff;padding:9px;box-shadow:0 7px 18px rgba(65,54,30,.08);transform:rotate(-3deg);flex:0 0 auto}
+.paper-line{height:3px;border-radius:2px;background:#dbe2e2;margin-bottom:6px}
+.paper-line.short{width:55%}
+.paper-bubbles{display:flex;gap:3px;margin-top:9px}
+.paper-bubbles i{width:7px;height:7px;border:1px solid #a7b4b7;border-radius:50%}
+.paper-bubbles i:nth-child(2){background:var(--primary);border-color:var(--primary)}
+.omr-illustration p{margin:0;font-size:12px;color:var(--muted)}
+.omr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.omr-actions .btn:first-child{grid-column:1/-1}
+.review-list{display:grid;gap:10px}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:14px}
+.review-item.correct{border-right:4px solid var(--success)}
+.review-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.review-item-head p{font-size:13px;font-weight:700;margin:0}
+.review-status{font-size:10px;font-weight:800;border-radius:7px;padding:3px 7px;white-space:nowrap;color:var(--success);background:var(--success-soft)}
+.review-answer{font-size:11px;color:var(--muted);margin:7px 0 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+.results-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
+.results-table th{background:#f5f8f9;color:var(--muted);text-align:right;padding:11px 14px;font-size:11px}
+.results-table td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
+.results-table tbody tr:hover{background:#fbfdfd}
+.candidate-cell{display:flex;align-items:center;gap:9px}
+.candidate-avatar{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-weight:900;flex:0 0 auto}
+.candidate-cell strong{display:block;font-size:12px}
+.candidate-cell span{display:block;font-size:10px;color:var(--muted)}
+.score-pill{display:inline-flex;border-radius:8px;padding:4px 8px;font-weight:800}
+.score-pill.pass{color:var(--success);background:var(--success-soft)}
+.score-pill.fail{color:var(--danger);background:var(--danger-soft)}
+.source-badge{background:#f0f4f5;color:var(--muted);border-radius:7px;padding:3px 7px;font-size:10px}
+.footer{padding:32px 0 24px;text-align:center;color:var(--muted);font-size:12px}
+.footer strong{color:var(--navy)}
+.student-header{background:#fff;border-bottom:1px solid var(--line)}
+.student-header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.official-brand{display:flex;align-items:center;gap:13px}
+.official-brand .brand-mark{background:var(--navy)}
+.official-brand h1{font-size:16px;margin:0;color:var(--navy)}
+.official-brand p{margin:1px 0 0;font-size:11px;color:var(--muted)}
+.secure-label{display:flex;align-items:center;gap:7px;color:var(--success);background:var(--success-soft);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800}
+.student-main{padding:34px 0 50px}
+.intro-shell{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:22px}
+.intro-card{overflow:hidden}
+.intro-card-top{height:7px;background:linear-gradient(90deg,var(--gold),var(--primary),var(--navy))}
+.intro-card-body{padding:30px}
+.intro-exam-icon{width:55px;height:55px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin-bottom:17px}
+.intro-exam-icon .icon{width:29px;height:29px}
+.intro-card h2{color:var(--navy);font-size:27px;margin-bottom:8px}
+.intro-subject{color:var(--primary);font-weight:800;margin-bottom:20px}
+.intro-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.intro-info-item{background:#f6f8f9;border:1px solid #edf1f2;border-radius:12px;padding:12px}
+.intro-info-item .icon{width:18px;height:18px;color:var(--primary);margin-bottom:7px}
+.intro-info-item span{display:block;font-size:10px;color:var(--muted)}
+.intro-info-item strong{display:block;font-size:13px;color:var(--navy)}
+.instructions-box{border:1px solid #eadfc7;background:var(--gold-soft);border-radius:13px;padding:15px 17px}
+.instructions-box h3{display:flex;align-items:center;gap:7px;font-size:13px;color:#7b5b21;margin-bottom:8px}
+.instructions-box p{margin:0;color:#756442;font-size:12px;white-space:pre-line}
+.candidate-card{padding:27px}
+.candidate-card h3{color:var(--navy);font-size:20px;margin-bottom:4px}
+.candidate-card p{color:var(--muted);font-size:12px;margin-bottom:20px}
+.candidate-card form{display:grid;gap:14px}
+.privacy-note{display:flex;gap:7px;color:var(--muted);font-size:10px;margin-top:14px}
+.preview-ribbon{background:var(--gold-soft);color:#795a20;border:1px solid #ecdbb8;border-radius:12px;padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}
+.exam-topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:35;box-shadow:var(--shadow-sm)}
+.exam-topbar-inner{min-height:72px;display:flex;align-items:center;gap:18px}
+.exam-topbar-title{min-width:0;margin-left:auto}
+.exam-topbar-title strong{display:block;color:var(--navy);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exam-topbar-title span{display:block;font-size:10px;color:var(--muted)}
+.exam-student-chip{display:flex;align-items:center;gap:8px;border-left:1px solid var(--line);padding-left:18px}
+.exam-student-chip strong{font-size:12px;display:block}
+.exam-student-chip span{font-size:10px;color:var(--muted);display:block}
+.timer-box{min-width:106px;border-radius:12px;background:var(--navy);color:#fff;padding:8px 13px;text-align:center}
+.timer-box span{display:block;font-size:9px;color:#b8cbd3}
+.timer-box strong{display:block;font-size:20px;line-height:1.25;direction:ltr;font-variant-numeric:tabular-nums}
+.timer-box.warning{background:#a66a15}
+.timer-box.danger{background:var(--danger);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.035)}}
+.exam-progress-track{height:3px;background:#e9eff1}
+.exam-progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),#39ae91);transition:width .25s}
+.exam-body{padding:24px 0 45px}
+.exam-layout{direction:ltr;display:grid;grid-template-columns:285px minmax(0,1fr);grid-template-areas:"palette question";gap:20px;align-items:start}
+.question-panel{grid-area:question;direction:rtl;min-width:0}
+.palette-panel{grid-area:palette;direction:rtl;position:sticky;top:20px}
+.question-card-main{padding:26px;min-height:440px}
+.question-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.question-counter{color:var(--primary);background:var(--primary-soft);border-radius:9px;padding:5px 10px;font-size:11px;font-weight:800}
+.question-points{color:var(--muted);font-size:11px}
+.question-text{font-size:21px;line-height:1.8;color:var(--navy);font-weight:800;margin-bottom:24px;white-space:pre-wrap}
+.student-options{display:grid;gap:11px}
+.student-option{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.18s;position:relative}
+.student-option:hover{border-color:#9dbcb6;background:#fbfdfd}
+.student-option.selected{border-color:var(--primary);background:var(--primary-soft)}
+.student-option input{position:absolute;opacity:0;pointer-events:none}
+.student-option-letter{width:34px;height:34px;border-radius:10px;background:#f0f4f5;color:var(--muted);display:grid;place-items:center;font-weight:900;font-size:13px;flex:0 0 auto}
+.student-option.selected .student-option-letter{background:var(--primary);color:#fff}
+.student-option-text{font-size:15px;font-weight:600}
+.student-option-check{margin-right:auto;color:var(--primary);opacity:0}
+.student-option.selected .student-option-check{opacity:1}
+.question-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.question-actions-main{display:flex;gap:8px}
+.flag-btn.active{color:var(--warning);background:var(--gold-soft);border-color:#e7cc9b}
+.palette-card{padding:18px}
+.palette-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.palette-head h3{margin:0;font-size:13px;color:var(--navy)}
+.palette-head span{font-size:10px;color:var(--muted)}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.palette-number{aspect-ratio:1;border:1px solid #e4b978;background:var(--gold-soft);color:#9c6318;border-radius:9px;font-size:12px;font-weight:800;display:grid;place-items:center;position:relative}
+.palette-number.answered{background:var(--success-soft);border-color:#8ec7b4;color:var(--success)}
+.palette-number.current{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 3px rgba(16,47,62,.13)}
+.palette-number.flagged:after{content:"";position:absolute;top:3px;left:3px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.palette-legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0;font-size:9px;color:var(--muted)}
+.palette-legend span{display:flex;align-items:center;gap:5px}
+.legend-dot{width:9px;height:9px;border-radius:3px;background:var(--gold-soft);border:1px solid #e4b978}
+.legend-dot.answered{background:var(--success-soft);border-color:#8ec7b4}
+.legend-dot.current{background:var(--navy);border-color:var(--navy)}
+.palette-summary{background:#f5f8f9;border-radius:10px;padding:9px;text-align:center;color:var(--muted);font-size:10px;margin-bottom:10px}
+.palette-summary strong{color:var(--navy)}
+.result-shell{max-width:900px;margin:auto}
+.result-card{overflow:hidden}
+.result-hero{padding:34px;text-align:center;background:linear-gradient(145deg,#fbfdfd,#f1f8f6);border-bottom:1px solid var(--line)}
+.result-icon{width:63px;height:63px;border-radius:20px;background:var(--success-soft);color:var(--success);display:grid;place-items:center;margin:0 auto 13px}
+.result-icon.fail{background:var(--danger-soft);color:var(--danger)}
+.result-icon .icon{width:33px;height:33px}
+.result-hero h2{color:var(--navy);font-size:26px;margin-bottom:5px}
+.result-hero p{color:var(--muted);font-size:13px}
+.score-ring{--p:0;width:145px;height:145px;border-radius:50%;margin:22px auto;display:grid;place-items:center;background:conic-gradient(var(--success) calc(var(--p)*1%),#dfe8e5 0);position:relative}
+.score-ring.fail{background:conic-gradient(var(--danger) calc(var(--p)*1%),#eee3e3 0)}
+.score-ring:before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+.score-ring-content{position:relative;text-align:center}
+.score-ring-content strong{display:block;font-size:31px;color:var(--navy)}
+.score-ring-content span{font-size:11px;color:var(--muted)}
+.result-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+.result-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:11px;color:var(--muted)}
+.result-stat strong{color:var(--navy)}
+.result-body{padding:26px 30px}
+.result-body h3{color:var(--navy);font-size:16px}
+.review-item.wrong{border-right:4px solid var(--danger)}
+.review-status.wrong{color:var(--danger);background:var(--danger-soft)}
+.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:22px}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(7,28,36,.65);backdrop-filter:blur(5px)}
+.modal-card{position:relative;width:min(720px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:21px;box-shadow:var(--shadow-lg);animation:modalIn .22s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.modal-header{padding:20px 23px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;background:#fff;z-index:2}
+.modal-header h3{margin:0;color:var(--navy);font-size:18px}
+.modal-header p{margin:2px 0 0;color:var(--muted);font-size:11px}
+.modal-body{padding:22px}
+.scanner-stage{background:#0c2028;border-radius:15px;min-height:300px;position:relative;overflow:hidden;display:grid;place-items:center}
+.scanner-stage video{width:100%;height:360px;object-fit:contain;background:#000;transform:translateZ(0)}
+.scanner-placeholder{color:#9db2ba;text-align:center;padding:40px 20px}
+.scanner-placeholder .icon{width:52px;height:52px;margin:0 auto 12px;color:#6e918d}
+.scanner-placeholder strong{display:block;color:#fff;margin-bottom:4px}
+.scanner-placeholder span{font-size:11px}
+.scan-guide{position:absolute;inset:9% 13%;border:2px dashed rgba(125,224,201,.8);border-radius:12px;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.28)}
+.scanner-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.scan-status{margin-top:13px;border-radius:11px;padding:11px 12px;background:#f4f7f8;font-size:12px;color:var(--muted);line-height:1.8}
+.scan-status.success{color:var(--success);background:var(--success-soft)}
+.scan-status.error{color:var(--danger);background:var(--danger-soft)}
+.scan-status.warning{color:#8a621e;background:var(--gold-soft)}
+.scan-progress{height:4px;background:#e4eaec;border-radius:4px;overflow:hidden;margin-top:7px}
+.scan-progress div{height:100%;width:0;background:var(--primary);transition:width .25s}
+.scanner-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.scanner-tip{background:#f7f9fa;border-radius:10px;padding:10px;text-align:center;font-size:10px;color:var(--muted)}
+.scanner-tip .icon{margin:0 auto 4px;color:var(--primary);width:18px;height:18px}
+.verify-layout{display:grid;grid-template-columns:180px 1fr;gap:18px}
+.scan-thumbnail{width:100%;border:1px solid var(--line);border-radius:10px;background:#f4f7f8;object-fit:contain;max-height:240px}
+.verify-fields{display:grid;gap:12px;align-content:start}
+.verify-exam-name{background:var(--primary-soft);color:var(--primary-dark);border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800}
+.answers-verify-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px;max-height:300px;overflow:auto;padding-left:4px}
+.verify-answer-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:6px 8px}
+.verify-answer-row span{width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#f0f4f5;font-size:10px;font-weight:800;flex:0 0 auto}
+.verify-answer-row select{min-height:33px;padding:4px 8px;font-size:12px;flex:1;min-width:0}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding-top:18px;flex-wrap:wrap}
+.toast-container{position:fixed;bottom:22px;right:22px;z-index:200;display:grid;gap:9px;max-width:min(390px,calc(100% - 32px))}
+.toast{background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:9px;font-size:12px;animation:toastIn .25s ease}
+.toast.success{background:#116452}
+.toast.error{background:#a33b3b}
+.toast.warning{background:#8c611d}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}}
+#printRoot{display:none}
+.omr-sheet{width:210mm;height:297mm;background:#fff;color:#111;position:relative;overflow:hidden;font-family:"Tajawal",Arial,sans-serif;direction:rtl;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.reg-mark{position:absolute;width:6mm;height:6mm;background:#000}
+.reg-mark.tl{top:5mm;left:5mm}
+.reg-mark.tr{top:5mm;right:5mm}
+.reg-mark.bl{bottom:5mm;left:5mm}
+.reg-mark.br{bottom:5mm;right:5mm}
+.omr-head{position:absolute;top:13mm;right:15mm;left:15mm;height:38mm;text-align:center}
+.omr-head h1{font-size:15pt;margin:0 0 1mm}
+.omr-head h2{font-size:11pt;margin:0 0 1mm}
+.omr-head h3{font-size:13pt;margin:2mm 0 0}
+.omr-head p{font-size:8pt;margin:1mm 0 0}
+.omr-sheet-qr{position:absolute;left:0;top:0;width:24mm;height:24mm}
+.omr-sheet-qr img{width:24mm;height:24mm}
+.omr-sheet-code{position:absolute;left:0;top:25mm;width:29mm;font-size:6.5pt;direction:ltr;text-align:center}
+.omr-student{position:absolute;top:54mm;right:15mm;left:15mm;height:29mm;border:.35mm solid #222;border-radius:2mm;padding:3mm 4mm}
+.omr-student-row{display:flex;align-items:flex-end;gap:3mm;height:9mm;font-size:9pt}
+.omr-student-row+.omr-student-row{margin-top:3mm}
+.omr-write-line{border-bottom:.3mm solid #333;flex:1;height:7mm}
+.omr-seat-line{width:45mm;flex:none}
+.omr-instructions{position:absolute;top:84mm;right:15mm;left:15mm;height:6mm;display:flex;align-items:center;justify-content:space-between;font-size:7pt;border-bottom:.25mm solid #aaa}
+.omr-answers{position:absolute;top:91mm;right:15mm;left:15mm;height:140mm}
+.omr-col{position:absolute;top:0;width:86mm}
+.omr-col.first{right:0}
+.omr-col.second{left:0}
+.omr-q{height:9mm;display:flex;align-items:center;border-bottom:.2mm solid #ddd}
+.omr-qnum{width:8mm;flex:0 0 8mm;font-size:8pt;font-weight:700}
+.omr-bubbles{display:flex;gap:1.4mm;direction:rtl}
+.omr-bubble{width:5.4mm;height:5.4mm;border:.3mm solid #333;border-radius:50%;display:grid;place-items:center;font-size:6.5pt;color:#444}
+.omr-footer{position:absolute;bottom:10mm;right:15mm;left:15mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:7pt}
+.omr-signature{text-align:center}
+.omr-signature span{display:block;border-top:.25mm solid #333;width:40mm;padding-top:1mm}
+.result-print-sheet{width:210mm;min-height:297mm;padding:18mm;color:#111;font-family:"Tajawal",Arial,sans-serif;direction:rtl}
+.result-print-header{text-align:center;border-bottom:2px solid #173f4f;padding-bottom:6mm;margin-bottom:8mm}
+.result-print-header h1{margin:0;font-size:18pt}
+.result-print-header p{margin:1mm 0;font-size:10pt}
+.result-print-title{text-align:center;font-size:16pt;margin:8mm 0}
+.result-print-info{display:grid;grid-template-columns:1fr 1fr;gap:3mm;border:1px solid #999;padding:5mm;margin-bottom:7mm}
+.result-print-score{text-align:center;border:2px solid #0f766e;padding:6mm;margin:6mm 0}
+.result-print-score strong{display:block;font-size:30pt;color:#0f766e}
+.result-print-details{width:100%;border-collapse:collapse;font-size:10pt}
+.result-print-details th,.result-print-details td{border:1px solid #aaa;padding:2.5mm;text-align:right}
+.result-print-footer{display:flex;justify-content:space-between;margin-top:16mm;text-align:center}
+.result-print-footer span{display:block;border-top:1px solid #333;width:50mm;padding-top:2mm}
+@media(max-width:1050px){.main-nav{display:none}.header-actions{margin-right:auto}.hero-grid{padding:38px;gap:25px}.studio-grid{grid-template-columns:1fr}.share-card{position:static}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-visual{max-width:440px;width:100%;margin:auto}.stats-grid{grid-template-columns:1fr 1fr}.tools-grid,.intro-shell{grid-template-columns:1fr}.exam-layout{grid-template-columns:1fr;grid-template-areas:"palette" "question"}.palette-panel{position:static}.palette-grid{grid-template-columns:repeat(10,1fr)}.exam-student-chip{display:none}}
+@media(max-width:600px){.container{width:calc(100% - 24px)}.topbar{height:70px}.brand-subtitle{display:none}.brand-title{font-size:13px}.brand-mark{width:41px;height:41px}.header-actions .btn-light{display:none}.hero-wrap{padding-top:16px}.hero-grid{padding:27px 22px}.hero h1{font-size:29px}.hero-description{font-size:14px}.hero-actions .btn{flex:1;padding-inline:10px}.exam-preview-card{padding:19px}.floating-result{left:-4px}.stats-grid{gap:9px}.stat-card{padding:13px;gap:10px}.stat-icon{width:38px;height:38px}.stat-value{font-size:19px}.stat-label{font-size:10px}.card-pad{padding:18px}.form-grid,.form-grid.three,.options-editor,.toggles{grid-template-columns:1fr}.question-editor{padding:14px}.correct-hint{display:none}.question-editor-foot{align-items:flex-start;flex-direction:column}.student-header-inner{min-height:70px}.official-brand h1{font-size:12px}.official-brand p{font-size:9px}.secure-label{font-size:0;padding:9px}.student-main{padding-top:18px}.intro-card-body,.candidate-card{padding:21px}.intro-card h2{font-size:22px}.intro-info-grid{grid-template-columns:1fr 1fr}.exam-topbar-title{max-width:150px}.timer-box{min-width:89px;padding-inline:9px}.timer-box strong{font-size:17px}.question-card-main{padding:19px;min-height:400px}.question-text{font-size:18px}.student-option-text{font-size:13px}.question-actions{flex-wrap:wrap}.question-actions-main{flex:1}.question-actions-main .btn{flex:1;padding-inline:10px}.palette-grid{grid-template-columns:repeat(8,1fr)}.result-hero{padding:25px 18px}.result-body{padding:20px 17px}.verify-layout{grid-template-columns:1fr}.answers-verify-grid{grid-template-columns:1fr}.scanner-tips{grid-template-columns:1fr}.modal{padding:10px}.modal-card{max-height:calc(100vh - 20px)}.modal-body{padding:16px}.scanner-stage video{height:300px}.toast-container{right:16px;bottom:16px}}
+@media print{@page{size:A4;margin:0}html,body{background:#fff!important;margin:0!important;padding:0!important}body*:not(#printRoot){display:none!important}#printRoot{display:block!important}.omr-sheet,.result-print-sheet{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+<symbol id="i-school" viewBox="0 0 24 24"><path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5M12 11v9M3 10v5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 19v2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v5M14 11v5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m8 13-1 9 5-3 5 3-1-9M9 8l2 2 4-4"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3M4 4h12l-2 4 2 4H4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4 16 7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4l1.5-3Z"/><circle cx="12" cy="14" r="4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M8 16H3v5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+</svg>
+
+<div id="teacherApp">
+<header class="topbar">
+<div class="container topbar-inner">
+<div class="brand">
+<div class="brand-mark"><svg class="icon"><use href="#i-school"/></svg></div>
+<div>
+<div class="brand-title">أرحابا للاختبارات الإلكترونية</div>
+<div class="brand-subtitle">مدرسة أرحابا الثانوية الشاملة للبنين</div>
+</div>
+</div>
+<nav class="main-nav" aria-label="التنقل الرئيسي">
+<button class="nav-link active" data-scroll="setup">إعداد الاختبار</button>
+<button class="nav-link" data-scroll="questionsSection">بنك الأسئلة</button>
+<button class="nav-link" data-scroll="omrSection">أوراق الإجابة</button>
+<button class="nav-link" data-scroll="resultsSection">النتائج</button>
+</nav>
+<div class="header-actions">
+<button class="btn btn-light btn-sm" id="exportExamBtn"><svg class="icon" style="width:16px"><use href="#i-download"/></svg>تصدير</button>
+<button class="btn btn-dark btn-sm" id="headerPreviewBtn"><svg class="icon" style="width:16px"><use href="#i-eye"/></svg>معاينة</button>
+</div>
+</div>
+</header>
+<main>
+<div class="container hero-wrap">
+<section class="hero">
+<div class="hero-grid">
+<div>
+<div class="eyebrow"><span class="eyebrow-dot"></span>منصة المدرسة الرسمية للاختبارات</div>
+<h1>أنشئ اختبارك بحرية،<br><span>ونتائج تُقرأ بلحظتها.</span></h1>
+<p class="hero-description">ابدأ من نموذج فارغ تماماً، أضف أسئلتك وحدّد الإجابات الصحيحة، ثم شاركه مع طلابك برابط مباشر أو رمز QR يعمل فوراً.</p>
+<div class="hero-actions">
+<button class="btn btn-gold btn-lg" id="heroSetupBtn"><svg class="icon"><use href="#i-edit"/></svg>ابدأ إعداد الاختبار</button>
+<button class="btn btn-light btn-lg" id="previewBtn"><svg class="icon"><use href="#i-eye"/></svg>معاينة الاختبار</button>
+</div>
+<div class="hero-note"><svg class="icon" style="width:16px"><use href="#i-shield"/></svg>حفظ تلقائي على الجهاز، مؤقت تنازلي، وتصحيح فوري إلكترونياً وبالكاميرا.</div>
+</div>
+<div class="hero-visual">
+<div class="exam-preview-card">
+<div class="preview-top">
+<span class="status-badge draft" id="heroStatusBadge">جاهز للإعداد</span>
+<span class="preview-school">مديرية التربية والتعليم<br>لواء المزار الشمالي</span>
+</div>
+<h3 id="heroExamTitle">عنوان الاختبار يظهر هنا</h3>
+<p class="preview-meta" id="heroExamMeta">المادة الدراسية · الصف / الشعبة</p>
+<div class="preview-metrics">
+<div class="preview-metric"><strong id="heroQuestionCount">0</strong><span>أسئلة</span></div>
+<div class="preview-metric"><strong id="heroDuration">15</strong><span>دقيقة</span></div>
+<div class="preview-metric"><strong id="heroTotalPoints">0</strong><span>درجات</span></div>
+</div>
+<div class="mini-question">
+<div class="mini-question-head"><span>نموذج معاينة السؤال</span><span id="heroFirstPoints">أضف أسئلتك</span></div>
+<p id="heroFirstQuestion">اكتب أسئلة الاختبار بالأسفل ليظهر ملخص الاختبار هنا تلقائياً...</p>
+<div class="mini-options" id="heroMiniOptions">
+<div class="mini-option">أ) الخيار الأول</div>
+<div class="mini-option selected">ب) الإجابة الصحيحة ✓</div>
+<div class="mini-option">ج) الخيار الثالث</div>
+<div class="mini-option">د) الخيار الرابع</div>
+</div>
+</div>
+</div>
+<div class="floating-result">
+<div class="floating-result-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+<div><strong>تصحيح تلقائي فوري</strong><span>تظهر النتيجة فور تسليم الطالب</span></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="container">
+<section class="stats-grid">
+<div class="stat-card"><div class="stat-icon"><svg class="icon"><use href="#i-layers"/></svg></div><div><div class="stat-value" id="statQuestions">0</div><div class="stat-label">أسئلة الاختبار</div></div></div>
+<div class="stat-card"><div class="stat-icon gold"><svg class="icon"><use href="#i-award"/></svg></div><div><div class="stat-value" id="statPoints">0</div><div class="stat-label">مجموع الدرجات</div></div></div>
+<div class="stat-card"><div class="stat-icon blue"><svg class="icon"><use href="#i-clock"/></svg></div><div><div class="stat-value" id="statDuration">15</div><div class="stat-label">دقيقة للاختبار</div></div></div>
+<div class="stat-card"><div class="stat-icon red"><svg class="icon"><use href="#i-chart"/></svg></div><div><div class="stat-value" id="statSubmissions">0</div><div class="stat-label">محاولات مُسلّمة</div></div></div>
+</section>
+<section class="studio-grid" id="setup">
+<div class="card card-pad">
+<div class="card-header">
+<div class="card-title">
+<div class="card-title-icon"><svg class="icon"><use href="#i-edit"/></svg></div>
+<div><h2>بطاقة تعريف الاختبار</h2><p>أدخل بيانات اختبارك كما تريد أن تظهر للطالب</p></div>
+</div>
+<span class="save-state dirty" id="saveStatus">نموذج جديد</span>
+</div>
+<div class="form-grid three">
+<div class="field full"><label for="fTitle">عنوان الاختبار <span class="required">*</span></label><input class="input" id="fTitle" maxlength="120" placeholder="اكتب عنوان الاختبار (مثال: اختبار الشهر الأول)"></div>
+<div class="field"><label for="fSubject">المادة الدراسية</label><input class="input" id="fSubject" maxlength="60" placeholder="مثال: الرياضيات"></div>
+<div class="field"><label for="fGrade">الصف / الشعبة</label><input class="input" id="fGrade" maxlength="60" placeholder="مثال: الصف العاشر (أ)"></div>
+<div class="field"><label for="fTeacher">اسم المعلم</label><input class="input" id="fTeacher" maxlength="80" placeholder="اكتب اسم المعلم"></div>
+<div class="field"><label for="fDuration">مدة الاختبار بالدقائق</label><input class="input" id="fDuration" type="number" min="1" max="300" value="15"></div>
+<div class="field"><label for="fPass">درجة النجاح %</label><input class="input" id="fPass" type="number" min="0" max="100" value="50"></div>
+<div class="field"><label for="fDate">تاريخ الاختبار <span class="muted">(اختياري)</span></label><input class="input" id="fDate" type="date"></div>
+<div class="field full"><label for="fAccessCode">رمز دخول الاختبار <span class="muted">(اختياري)</span></label><input class="input" id="fAccessCode" maxlength="20" placeholder="اتركه فارغاً للسماح بالدخول مباشرة" style="max-width:330px"></div>
+<div class="field full"><label for="fInstructions">تعليمات الاختبار للطلاب <span class="muted">(اختياري)</span></label><textarea class="textarea" id="fInstructions" maxlength="1000" placeholder="اكتب أي تعليمات تريد تنبيه الطلاب إليها قبل بدء الاختبار..."></textarea></div>
+<hr class="settings-divider">
+<div class="toggles">
+<label class="toggle-item"><span class="toggle-copy"><strong>خلط الأسئلة</strong><span>ترتيب مختلف لكل طالب</span></span><span class="switch"><input type="checkbox" id="fShuffleQ"><span class="switch-track"></span></span></label>
+<label class="toggle-item"><span class="toggle-copy"><strong>خلط الخيارات</strong><span>تغيير ترتيب الإجابات</span></span><span class="switch"><input type="checkbox" id="fShuffleO"><span class="switch-track"></span></span></label>
+<label class="toggle-item"><span class="toggle-copy"><strong>عرض الإجابات</strong><span>بعد تسليم الاختبار</span></span><span class="switch"><input type="checkbox" id="fShowAnswers" checked><span class="switch-track"></span></span></label>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" id="saveExamBtn"><svg class="icon"><use href="#i-save"/></svg>حفظ وتوليد رمز QR والرابط</button>
+<button class="btn btn-light" id="importExamBtn"><svg class="icon"><use href="#i-upload"/></svg>استيراد اختبار</button>
+<button class="btn btn-danger btn-sm" id="resetExamBtn"><svg class="icon" style="width:15px"><use href="#i-trash"/></svg>تفريغ النموذج</button>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+</div>
+</div>
+<aside class="card card-pad share-card">
+<div class="card-header">
+<div class="card-title">
+<div class="card-title-icon"><svg class="icon"><use href="#i-qr"/></svg></div>
+<div><h2>مشاركة الاختبار</h2><p>رابط مباشر ورمز QR يفتح صفحة الطالب</p></div>
+</div>
+</div>
+<div class="qr-box" id="qrCode">
+<div class="qr-placeholder"><svg class="icon"><use href="#i-qr"/></svg>أدخل عنوان الاختبار وأضف سؤالاً ثم اضغط حفظ لإنشاء رمز QR</div>
+</div>
+<div class="share-link-wrap">
+<input class="input" id="shareLink" readonly placeholder="سيظهر رابط الاختبار هنا بعد الحفظ..." aria-label="رابط الاختبار">
+<button class="icon-btn" id="copyLinkBtn" title="نسخ الرابط"><svg class="icon" style="width:17px"><use href="#i-copy"/></svg></button>
+</div>
+<div class="share-actions">
+<button class="btn btn-primary btn-sm btn-open-exam" id="openStudentLinkBtn"><svg class="icon" style="width:15px"><use href="#i-external"/></svg>فتح صفحة الاختبار للطلاب</button>
+<button class="btn btn-soft btn-sm" id="copyLinkBtn2"><svg class="icon" style="width:15px"><use href="#i-copy"/></svg>نسخ الرابط</button>
+<button class="btn btn-light btn-sm" id="downloadQrBtn"><svg class="icon" style="width:15px"><use href="#i-download"/></svg>تنزيل QR</button>
+</div>
+<div class="field" style="margin-top:12px"><label for="publicBaseUrl" class="tiny">رابط الموقع العام <span class="muted">(مهم عند فتح الملف محلياً)</span></label><input class="input" id="publicBaseUrl" dir="ltr" style="min-height:36px;font-size:11px;padding:6px 10px" placeholder="https://school-domain.com/exam.html"></div>
+<div class="share-note" id="shareNoteBox"><svg class="icon"><use href="#i-info"/></svg><span id="shareNoteText">عند مسح رمز QR بهاتف الطالب تُفتح صفحة الاختبار مباشرة بكامل الأسئلة والإعدادات.</span></div>
+</aside>
+</section>
+<section class="card card-pad questions-section" id="questionsSection">
+<div class="card-header">
+<div class="card-title">
+<div class="card-title-icon"><svg class="icon"><use href="#i-layers"/></svg></div>
+<div><h2>أسئلة الاختبار</h2><p>أضف الأسئلة، اكتب الخيارات، وظلّل الدائرة بجانب الإجابة الصحيحة</p></div>
+</div>
+</div>
+<div class="questions-toolbar">
+<span class="question-count-pill" id="questionTotalLabel">0 أسئلة</span>
+<button class="btn btn-primary btn-sm" id="addQuestionBtn"><svg class="icon" style="width:16px"><use href="#i-plus"/></svg>إضافة سؤال جديد</button>
+</div>
+</div>
+<div class="question-list" id="questionEditors"></div>
+<button class="add-question" id="addQuestionBtn2"><svg class="icon"><use href="#i-plus"/></svg>إضافة سؤال اختيار من متعدد</button>
+</section>
+<section class="tools-grid" id="omrSection">
+<div class="card card-pad omr-card">
+<div class="card-title">
+<div class="card-title-icon" style="background:var(--gold-soft);color:var(--warning)"><svg class="icon"><use href="#i-scan"/></svg></div>
+<div><h2>ورقة الإجابة الذكية OMR</h2><p>اطبعها لطلابك، ثم صححها فوراً بالكاميرا</p></div>
+</div>
+<div class="omr-illustration">
+<div class="paper-icon"><div class="paper-line short"></div><div class="paper-line"></div><div class="paper-line"></div><div class="paper-bubbles"><i></i><i></i><i></i><i></i><i></i></div></div>
+<p>ورقة A4 تحمل علامات الزوايا الأربع ورمز تعريف الاختبار، مع حقول اسم الطالب وفقاعات الإجابة.</p>
+</div>
+<div class="omr-actions">
+<button class="btn btn-dark" id="printSheetBtn"><svg class="icon"><use href="#i-print"/></svg>معاينة وطباعة ورقة الإجابة</button>
+<button class="btn btn-primary" id="scanSheetBtn"><svg class="icon"><use href="#i-camera"/></svg>قراءة بالكاميرا</button>
+<button class="btn btn-light" id="manualSheetBtn"><svg class="icon"><use href="#i-edit"/></svg>إدخال يدوي</button>
+</div>
+</div>
+<div class="card card-pad">
+<div class="card-title">
+<div class="card-title-icon"><svg class="icon"><use href="#i-info"/></svg></div>
+<div><h2>كيف يعمل التصحيح الورقي؟</h2><p>ثلاث خطوات سريعة وموثوقة</p></div>
+</div>
+<div class="review-list">
+<div class="review-item correct"><div class="review-item-head"><p>1. اطبع الورقة بعد إضافة أسئلة اختبارك</p><span class="review-status">طباعة</span></div><p class="review-answer">يكتب الطالب اسمه ويظلّل دائرة واحدة لكل سؤال بقلم داكن.</p></div>
+<div class="review-item correct"><div class="review-item-head"><p>2. افتح الكاميرا أو صوّر الورقة</p><span class="review-status">مسح</span></div><p class="review-answer">تعمل الكاميرا عبر HTTPS، وعلى الهاتف يوجد زر مستقل يفتح تطبيق الكاميرا كخيار احتياطي.</p></div>
+<div class="review-item correct"><div class="review-item-head"><p>3. راجع القراءات واحفظ النتيجة</p><span class="review-status">نتيجة</span></div><p class="review-answer">يمكنك تعديل أي إجابة قبل الاعتماد، ثم حفظها في السجل أو طباعة شهادة النتيجة.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="card card-pad results-section" id="resultsSection">
+<div class="card-header">
+<div class="card-title">
+<div class="card-title-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
+<div><h2>سجل النتائج</h2><p>النتائج الإلكترونية والورقية المحفوظة على هذا الجهاز</p></div>
+</div>
+</div>
+<div class="questions-toolbar">
+<button class="btn btn-light btn-sm" id="exportResultsBtn"><svg class="icon" style="width:15px"><use href="#i-download"/></svg>تصدير CSV</button>
+<button class="btn btn-danger btn-sm" id="clearResultsBtn"><svg class="icon" style="width:15px"><use href="#i-trash"/></svg>مسح السجل</button>
+</div>
+</div>
+<div class="table-wrap">
+<table class="results-table">
+<thead><tr><th>الطالب</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th><th>المصدر</th><th>التاريخ</th><th>الحالة</th><th></th></tr></thead>
+<tbody id="resultsBody"></tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<footer class="footer">
+<div class="container">
+<div><strong>مدرسة أرحابا الثانوية الشاملة للبنين</strong> · مديرية التربية والتعليم للواء المزار الشمالي</div>
+<div>تصميم وإعداد الأستاذ <strong>علي عماوي</strong> · منصة الاختبارات الإلكترونية</div>
+</div>
+</footer>
+</div>
+
+<div id="studentApp" hidden>
+<header class="student-header">
+<div class="container student-header-inner">
+<div class="official-brand">
+<div class="brand-mark"><svg class="icon"><use href="#i-school"/></svg></div>
+<div><h1>مدرسة أرحابا الثانوية الشاملة للبنين</h1><p>مديرية التربية والتعليم للواء المزار الشمالي · منصة الاختبارات الإلكترونية</p></div>
+</div>
+<div class="secure-label"><svg class="icon" style="width:16px"><use href="#i-shield"/></svg>اختبار إلكتروني آمن</div>
+</div>
+</header>
+<main class="student-main">
+<div class="container">
+<section id="studentIntro">
+<div class="preview-ribbon" id="previewRibbon" hidden><span>أنت الآن في وضع المعاينة؛ يمكنك تجربة الاختبار كما يراه الطالب تماماً.</span><button class="btn btn-sm btn-light" id="backToStudioBtn">العودة للوحة المعلم</button></div>
+<div class="intro-shell">
+<div class="card intro-card">
+<div class="intro-card-top"></div>
+<div class="intro-card-body">
+<div class="intro-exam-icon"><svg class="icon"><use href="#i-file"/></svg></div>
+<h2 id="introExamTitle"></h2>
+<div class="intro-subject" id="introSubject"></div>
+<div class="intro-info-grid">
+<div class="intro-info-item"><svg class="icon"><use href="#i-user"/></svg><span>المعلم</span><strong id="introTeacher"></strong></div>
+<div class="intro-info-item"><svg class="icon"><use href="#i-school"/></svg><span>الصف</span><strong id="introGrade"></strong></div>
+<div class="intro-info-item"><svg class="icon"><use href="#i-clock"/></svg><span>المدة</span><strong id="introDuration"></strong></div>
+<div class="intro-info-item"><svg class="icon"><use href="#i-layers"/></svg><span>عدد الأسئلة</span><strong id="introCount"></strong></div>
+<div class="intro-info-item"><svg class="icon"><use href="#i-award"/></svg><span>مجموع الدرجات</span><strong id="introPoints"></strong></div>
+<div class="intro-info-item"><svg class="icon"><use href="#i-check"/></svg><span>درجة النجاح</span><strong id="introPass"></strong></div>
+</div>
+<div class="instructions-box"><h3><svg class="icon" style="width:17px"><use href="#i-info"/></svg>تعليمات قبل البدء</h3><p id="introInstructions"></p></div>
+<p class="tiny muted" id="introDateWrap" style="margin:13px 0 0"></p>
+</div>
+</div>
+<aside class="card candidate-card">
+<h3>بيانات الطالب</h3>
+<p>أدخل بياناتك كما هي في سجلات المدرسة، ثم ابدأ الاختبار.</p>
+<form id="candidateForm">
+<div class="field"><label for="candidateName">اسم الطالب كاملاً <span class="required">*</span></label><input class="input" id="candidateName" required maxlength="100" autocomplete="name" placeholder="الاسم الثلاثي أو الرباعي"></div>
+<div class="field"><label for="candidateSeat">رقم الجلوس / الرقم المدرسي <span class="required">*</span></label><input class="input" id="candidateSeat" required maxlength="25" placeholder="مثال: 10245"></div>
+<div class="field" id="accessWrap" hidden><label for="accessCodeInput">رمز دخول الاختبار <span class="required">*</span></label><input class="input" id="accessCodeInput" maxlength="20" autocomplete="off" placeholder="الرمز الذي زوّدك به المعلم"></div>
+<button class="btn btn-primary btn-lg btn-block" type="submit"><svg class="icon"><use href="#i-left"/></svg>بدء الاختبار الآن</button>
+</form>
+<div class="privacy-note"><svg class="icon" style="width:15px"><use href="#i-shield"/></svg><span>يبدأ المؤقت فور الضغط على زر البدء ولا يمكن إيقافه.</span></div>
+</aside>
+</div>
+</section>
+<section id="examRun" hidden>
+<div class="exam-topbar">
+<div class="container exam-topbar-inner">
+<div class="exam-topbar-title"><strong id="examTitleSmall"></strong><span id="examSubjectSmall"></span></div>
+<div class="exam-student-chip"><div class="candidate-avatar"><svg class="icon" style="width:17px"><use href="#i-user"/></svg></div><div><strong id="examStudentLabel"></strong><span id="examSeatLabel"></span></div></div>
+<div class="timer-box" id="timerBox"><span>الوقت المتبقي</span><strong id="timerText">15:00</strong></div>
+</div>
+</div>
+<div class="exam-progress-track"><div class="exam-progress-bar" id="progressBar"></div></div>
+</div>
+<div class="exam-body">
+<div class="exam-layout">
+<section class="card question-card-main question-panel">
+<div class="question-meta"><span class="question-counter" id="questionCounter"></span><span class="question-points" id="questionPoints"></span></div>
+<div class="question-text" id="questionText"></div>
+<div class="student-options" id="optionsList"></div>
+<div class="question-actions">
+<button class="btn btn-light btn-sm flag-btn" id="flagBtn" type="button"><svg class="icon" style="width:16px"><use href="#i-flag"/></svg>وضع علامة للمراجعة</button>
+<div class="question-actions-main">
+<button class="btn btn-light" id="prevBtn" type="button"><svg class="icon"><use href="#i-right"/></svg>السابق</button>
+<button class="btn btn-primary" id="nextBtn" type="button">التالي<svg class="icon"><use href="#i-left"/></svg></button>
+</div>
+</div>
+</section>
+<aside class="card palette-card palette-panel">
+<div class="palette-head"><h3>خريطة الأسئلة</h3><span id="progressText"></span></div>
+<div class="palette-grid" id="paletteGrid"></div>
+<div class="palette-legend">
+<span><i class="legend-dot answered"></i>تمت الإجابة</span>
+<span><i class="legend-dot"></i>لم تتم الإجابة</span>
+<span><i class="legend-dot current"></i>السؤال الحالي</span>
+<span><i class="legend-dot" style="background:var(--gold);border-color:var(--gold)"></i>للمراجعة</span>
+</div>
+<div class="palette-summary" id="paletteSummary"></div>
+<button class="btn btn-primary btn-block" id="submitExamBtn" type="button"><svg class="icon"><use href="#i-check"/></svg>تسليم الإجابات</button>
+</aside>
+</div>
+</div>
+</section>
+<section id="resultView" hidden>
+<div class="result-shell" id="resultContent"></div>
+</section>
+</div>
+</main>
+</div>
+
+<div class="modal" id="omrModal" hidden>
+<div class="modal-backdrop" data-close="omrModal"></div>
+<div class="modal-card" style="max-width:780px">
+<div class="modal-header">
+<div><h3>قارئ أوراق الإجابة بالكاميرا</h3><p>وجّه الكاميرا إلى الورقة كاملة وتأكد من ظهور المربعات السوداء الأربعة</p></div>
+<button class="icon-btn" data-close="omrModal" aria-label="إغلاق"><svg class="icon"><use href="#i-x"/></svg></button>
+</div>
+<div class="modal-body">
+<div class="scanner-stage">
+<video id="omrVideo" autoplay playsinline webkit-playsinline muted disablePictureInPicture hidden></video>
+<div class="scanner-placeholder" id="scannerPlaceholder"><svg class="icon"><use href="#i-camera"/></svg><strong>اختر طريقة تشغيل الكاميرا</strong><span>يمكنك استخدام البث المباشر، أو فتح كاميرا الهاتف والتقاط صورة للورقة.</span></div>
+<div class="scan-guide" id="scanGuide" hidden></div>
+</div>
+<div class="scanner-actions">
+<button class="btn btn-primary" id="startCameraBtn" type="button"><svg class="icon"><use href="#i-camera"/></svg>تشغيل الكاميرا المباشرة</button>
+<button class="btn btn-light" id="switchCameraBtn" type="button" hidden><svg class="icon"><use href="#i-refresh"/></svg>تبديل الكاميرا</button>
+<button class="btn btn-dark" id="captureScanBtn" type="button" disabled><svg class="icon"><use href="#i-scan"/></svg>التقاط وقراءة</button>
+<button class="btn btn-soft" id="phoneCameraBtn" type="button"><svg class="icon"><use href="#i-camera"/></svg>تصوير بكاميرا الهاتف</button>
+<input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" hidden>
+<button class="btn btn-light" id="uploadImageBtn" type="button"><svg class="icon"><use href="#i-upload"/></svg>رفع صورة من الجهاز</button>
+<input type="file" id="sheetImageInput" accept="image/*" hidden>
+<button class="btn btn-ghost" id="scannerManualBtn" type="button">إدخال يدوي</button>
+<button class="btn btn-light btn-sm" id="openStandaloneBtn" type="button" hidden><svg class="icon"><use href="#i-external"/></svg>فتح الموقع في نافذة مستقلة</button>
+</div>
+<div class="scan-status" id="scanStatus"><span id="scanStatusText">للحصول على أفضل نتيجة: إضاءة جيدة، ورقة مستوية، وكاميرا موازية للورقة دون إمالة.</span><div class="scan-progress" id="scanProgressWrap" hidden><div id="scanProgressBar"></div></div></div>
+<div class="scanner-tips">
+<div class="scanner-tip"><svg class="icon"><use href="#i-sun"/></svg>إضاءة متساوية دون ظلال</div>
+<div class="scanner-tip"><svg class="icon"><use href="#i-scan"/></svg>ظهور الزوايا السوداء الأربع</div>
+<div class="scanner-tip"><svg class="icon"><use href="#i-edit"/></svg>تظليل داكن وواضح للفقاعات</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="modal" id="verifyModal" hidden>
+<div class="modal-backdrop" data-close="verifyModal"></div>
+<div class="modal-card" style="max-width:850px">
+<div class="modal-header">
+<div><h3>مراجعة واعتماد ورقة الإجابة</h3><p>راجع الإجابات المقروءة وعدّل أي خانة قبل احتساب النتيجة النهائية</p></div>
+<button class="icon-btn" data-close="verifyModal" aria-label="إغلاق"><svg class="icon"><use href="#i-x"/></svg></button>
+</div>
+<div class="modal-body" id="verifyBody"></div>
+</div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<div id="printRoot" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const STORAGE_EXAM="arhaba_exam_v3",STORAGE_EXAMS="arhaba_exams_v3",STORAGE_RESULTS="arhaba_results_v3",STORAGE_BASE="arhaba_base_v3";
+const LETTERS=["أ","ب","ج","د"];
+const blankExam=()=>({id:uid("exam"),title:"",subject:"",grade:"",teacher:"",duration:15,passScore:50,date:"",accessCode:"",instructions:"",shuffleQ:false,shuffleO:false,showAnswers:true,questions:[]});
+const emptyQuestion=()=>({id:uid("q"),text:"",options:["","","",""],correct:0,points:1});
+const state={exam:blankExam(),exams:{},results:[],activeExam:null,preview:false,session:null,timerId:null,lastResult:null,lastSession:null,stream:null,facingMode:"environment",startingCamera:false,pendingScan:null,currentOmrExam:null};
+function uid(p="id"){return p+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function esc(v){return String(v??"").replace(/[&"<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+function icon(n,style=""){return `<svg class="icon" style="${style}"><use href="#i-${n}"/></svg>`}
+function safeLoad(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function safeSave(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){showToast("تعذر الحفظ المحلي. قد تكون مساحة المتصفح ممتلئة.","error");return false}}
+function normalizeExam(raw){const base=blankExam(),e={...base,...(raw&&typeof raw==="object"?raw:{})};e.id=raw?.id||base.id;e.duration=Math.max(1,Math.min(300,Number(e.duration)||15));e.passScore=Math.max(0,Math.min(100,e.passScore!==""&&Number.isFinite(Number(e.passScore))?Number(e.passScore):50));e.questions=Array.isArray(raw?.questions)?raw.questions.map((q,i)=>({id:q.id||uid("q"+i),text:String(q.text||""),options:[0,1,2,3].map(j=>String(q.options?.[j]??""),correct:Math.max(0,Math.min(3,Number(q.correct)||0)),points:Math.max(.25,Number(q.points)||1)})):[];return e}
+function totalPoints(e){return(e.questions||[]).reduce((s,q)=>s+(Number(q.points)||1),0)}
+function formatNumber(v){return Number(v||0).toLocaleString("ar-JO",{maximumFractionDigits:2})}
+function formatDate(v){if(!v)return"—";try{return new Intl.DateTimeFormat("ar-JO",{dateStyle:"medium",timeStyle:"short"}).format(new Date(v))}catch(e){return v}}
+function formatExamDate(v){if(!v)return"";try{return new Intl.DateTimeFormat("ar-JO",{dateStyle:"full"}).format(new Date(v+"T12:00:00"))}catch(e){return v}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function showToast(msg,type="success"){const t=document.createElement("div");t.className="toast "+type;t.innerHTML=icon(type==="success"?"check":"info")+`<span>${esc(msg)}</span>`;$("#toastContainer").appendChild(t);setTimeout(()=>{t.style.opacity="0";t.style.transform="translateY(8px);setTimeout(()=>t.remove(),260)},4000)}
+function openModal(id){$("#"+id).hidden=false;document.body.classList.add("modal-open")}
+function closeModal(id){$("#"+id).hidden=true;if(id==="omrModal"){stopCamera();resetScannerView()}if(!$$(".modal:not([hidden])").length)document.body.classList.remove("modal-open")}
+function downloadBlob(content,name,type){const blob=content instanceof Blob?content:new Blob([content],{type});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function readQuestionsFromDOM(){return $$(".question-editor").map(card=>{const checked=$("input.correct-radio:checked",card);return{id:card.dataset.qid||uid("q"),text:$(".question-text-input",card).value.trim(),options:$$(".option-editor .input",card).map(i=>i.value.trim()),correct:checked?Number(checked.value):0,points:Math.max(.25,Number($(".points-value",card).value)||1)}})}
+function readExamFromUI(){return normalizeExam({...state.exam,title:$("#fTitle").value.trim(),subject:$("#fSubject").value.trim(),grade:$("#fGrade").value.trim(),teacher:$("#fTeacher").value.trim(),duration:Number($("#fDuration").value)||15,passScore:Number($("#fPass").value),date:$("#fDate").value,accessCode:$("#fAccessCode").value.trim(),instructions:$("#fInstructions").value.trim(),shuffleQ:$("#fShuffleQ").checked,shuffleO:$("#fShuffleO").checked,showAnswers:$("#fShowAnswers").checked,questions:readQuestionsFromDOM()})}
+function fillSettingsForm(e){$("#fTitle").value=e.title||"";$("#fSubject").value=e.subject||"";$("#fGrade").value=e.grade||"";$("#fTeacher").value=e.teacher||"";$("#fDuration").value=e.duration||15;$("#fPass").value=e.passScore??50;$("#fDate").value=e.date||"";$("#fAccessCode").value=e.accessCode||"";$("#fInstructions").value=e.instructions||"";$("#fShuffleQ").checked=!!e.shuffleQ;$("#fShuffleO").checked=!!e.shuffleO;$("#fShowAnswers").checked=e.showAnswers!==false}
+function renderQuestionEditors(){const c=$("#questionEditors");if(!state.exam.questions.length){c.innerHTML=`<div class="empty-state">${icon("layers")}<strong>النموذج فارغ حالياً — ابدأ بإضافة أسئلتك</strong><div class="small" style="margin-top:4px">اضغط على زر «إضافة سؤال جديد» لكتابة السؤال الأول وتحديد خياراته.</div></div>`;return}
+c.innerHTML=state.exam.questions.map((q,i)=>`<article class="question-editor" data-qid="${esc(q.id)}"><div class="question-editor-head"><div class="question-number-label"><span class="question-number-badge">${i+1}</span>السؤال ${i+1}</div><div class="question-editor-actions"><label class="points-input">الدرجة <input class="input points-value" type="number" min="0.25" step="0.25" value="${esc(q.points)}"/></label><button class="icon-btn delete-question" type="button" title="حذف السؤال" data-delete="${i}">${icon("trash","width:17px")}</button></div></div><textarea class="textarea question-text-input" placeholder="اكتب نص السؤال رقم ${i+1} هنا...">${esc(q.text)}</textarea><div class="options-editor">${q.options.map((o,j)=>`<label class="option-editor ${q.correct===j?"is-correct":""}"><input class="correct-radio" type="radio" name="correct-${esc(q.id)}" value="${j}" ${q.correct===j?"checked":""}/><span class="option-letter">${LETTERS[j]}</span><input class="input" value="${esc(o)}" maxlength="300" placeholder="اكتب الخيار ${LETTERS[j]}"/><span class="correct-hint">${q.correct===j?"الإجابة الصحيحة":""}</span></label>`).join("")}</div><div class="question-editor-foot"><span>اضغط على الدائرة بجانب الخيار الصحيح لاعتماده في التصحيح التلقائي.</span><span>اختيار من متعدد · 4 خيارات</span></div></article>`).join("")}
+function setDirty(){$("#saveStatus").className="save-state dirty";$("#saveStatus").innerHTML=icon("edit","width:14px")+"تغييرات غير محفوظة"}
+function setSaved(){$("#saveStatus").className="save-state saved";$("#saveStatus").innerHTML=icon("check","width:14px")+"تم الحفظ وتحديث QR"}
+function updateSummary(){const e=readExamFromUI(),n=e.questions.length,p=totalPoints(e);$("#statQuestions").textContent=formatNumber(n);$("#statPoints").textContent=formatNumber(p);$("#statDuration").textContent=formatNumber(e.duration);$("#heroExamTitle").textContent=e.title||"عنوان الاختبار يظهر هنا";$("#heroExamMeta").textContent=`${e.subject||"المادة الدراسية"} · ${e.grade||"الصف / الشعبة"}`;$("#heroQuestionCount").textContent=formatNumber(n);$("#heroDuration").textContent=formatNumber(e.duration);$("#heroTotalPoints").textContent=formatNumber(p);const ready=!!(e.title&&n&&e.questions.every(q=>q.text&&q.options.every(o=>o)));$("#heroStatusBadge").textContent=ready?"جاهز للمشاركة":"قيد الإعداد";$("#heroStatusBadge").className="status-badge"+(ready?"":" draft");$("#questionTotalLabel").textContent=`${formatNumber(n)} ${n===1?"سؤال":"أسئلة"}`;$("#statSubmissions").textContent=formatNumber(state.results.filter(r=>r.examId===e.id).length);if(n&&e.questions[0].text){const q=e.questions[0];$("#heroFirstPoints").textContent=formatNumber(q.points)+" درجة";$("#heroFirstQuestion").textContent=q.text;$("#heroMiniOptions").innerHTML=q.options.map((o,i)=>`<div class="mini-option ${q.correct===i?"selected":""}">${LETTERS[i]}) ${esc(o||"...")} ${q.correct===i?"✓":""}</div>`).join("")}else{$("#heroFirstPoints").textContent="أضف أسئلتك";$("#heroFirstQuestion").textContent="اكتب أسئلة الاختبار بالأسفل ليظهر ملخص الاختبار هنا تلقائياً...";$("#heroMiniOptions").innerHTML=`<div class="mini-option">أ) الخيار الأول</div><div class="mini-option selected">ب) الإجابة الصحيحة ✓</div><div class="mini-option">ج) الخيار الثالث</div><div class="mini-option">د) الخيار الرابع</div>`}}
+function validateExam(e,strict=true){if(!e.title){showToast("يرجى كتابة عنوان الاختبار أولاً.","warning");$("#fTitle").focus();return false}if(!e.questions.length){showToast("يرجى إضافة سؤال واحد على الأقل للاختبار.","warning");return false}if(strict){const i=e.questions.findIndex(q=>!q.text||q.options.some(o=>!o));if(i>=0){showToast(`يرجى إكمال نص السؤال وجميع الخيارات الأربعة في السؤال رقم ${i+1}.`,"warning");$$(".question-editor")[i]?.scrollIntoView({behavior:"smooth",block:"center"});return false}}return true}
+function saveExam(show=true){const e=readExamFromUI();if(!validateExam(e))return false;state.exam=e;state.exams[e.id]=clone(e);safeSave(STORAGE_EXAM,e);safeSave(STORAGE_EXAMS,state.exams);setSaved();renderShare();updateSummary();renderResults();if(show)showToast("تم حفظ الاختبار وتوليد رابط الطالب ورمز QR بنجاح.");return true}
+function packExam(e){return{v:2,i:e.id,t:e.title,s:e.subject,g:e.grade,n:e.teacher,d:e.duration,p:e.passScore,dt:e.date,a:e.accessCode,ins:e.instructions,sq:e.shuffleQ?1:0,so:e.shuffleO?1:0,sa:e.showAnswers?1:0,q:e.questions.map(q=>[q.text,q.options,q.correct,q.points])}}
+function unpackExam(d){return normalizeExam({id:d.i||uid("exam"),title:d.t,subject:d.s,grade:d.g,teacher:d.n,duration:d.d,passScore:d.p,date:d.dt,accessCode:d.a,instructions:d.ins,shuffleQ:!!d.sq,shuffleO:!!d.so,showAnswers:d.sa!==0,questions:(d.q||[]).map(q=>({id:uid("q"),text:q[0],options:q[1],correct:q[2],points:q[3]}))})}
+
+// FIXED: encodeExamPayload - using LZString properly with URL-safe encoding
+function encodeExamPayload(e){
+    const json = JSON.stringify(packExam(e));
+    try {
+        // Use LZString compressToEncodedURIComponent for URL-safe output
+        if (window.LZString) {
+            const compressed = LZString.compressToEncodedURIComponent(json);
+            // Double-check it worked, fallback if needed
+            if (compressed && compressed.length > 0) {
+                return compressed;
+            }
+        }
+    } catch (err) {
+        console.warn("LZString compression failed, falling back to base64", err);
+    }
+    // Fallback: regular base64 with URL-safe characters
+    try {
+        return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch (err) {
+        throw new Error("تعذر ترميز بيانات الاختبار: " + err.message);
+    }
+}
+
+// FIXED: decodeExamPayload - properly extract from URL hash and decode
+function decodeExamPayload(s){
+    if (!s) throw new Error("لا توجد بيانات اختبار في الرابط");
+    let clean = String(s).trim();
+    
+    // Remove URL hash prefix if present
+    if (clean.startsWith("#")) clean = clean.substring(1);
+    if (clean.startsWith("exam=")) clean = clean.substring(5);
+    
+    // Decode URL-encoded characters first
+    try {
+        clean = decodeURIComponent(clean);
+    } catch (e) {
+        // Already decoded
+    }
+    
+    // Try LZString decompression first
+    let json = null;
+    if (window.LZString) {
+        try {
+            json = LZString.decompressFromEncodedURIComponent(clean);
+        } catch (e) {
+            console.warn("LZString decompression failed", e);
+        }
+    }
+    
+    // Fallback: try base64 decoding
+    if (!json) {
+        try {
+            let b = clean.replace(/-/g, "+").replace(/_/g, "/");
+            while (b.length % 4) b += "=";
+            json = decodeURIComponent(escape(atob(b)));
+        } catch (e) {
+            console.warn("Base64 decoding failed", e);
+        }
+    }
+    
+    if (!json) throw new Error("تعذر فك تشفير رابط الاختبار. تأكد من نسخ الرابط كاملاً.");
+    
+    try {
+        const parsed = JSON.parse(json);
+        return unpackExam(parsed);
+    } catch (e) {
+        throw new Error("بيانات الاختبار تالفة أو غير صالحة.");
+    }
+}
+
+function getBaseUrl(){
+    const custom = $("#publicBaseUrl").value.trim();
+    if (custom) return custom.split("#")[0];
+    return location.origin + location.pathname;
+}
+
+// FIXED: buildShareUrl - ensure proper URL construction
+function buildShareUrl(e){
+    const baseUrl = getBaseUrl();
+    const payload = encodeExamPayload(e);
+    // Use hash with exam= prefix for clear identification
+    return baseUrl + "#exam=" + payload;
+}
+
+function renderShare(){
+    const box = $("#qrCode");
+    const valid = state.exam.title && state.exam.questions.length;
+    if (!valid) {
+        box.innerHTML = `<div class="qr-placeholder">${icon("qr")}أدخل عنوان الاختبار وأضف سؤالاً ثم اضغط حفظ لإنشاء رمز QR</div>`;
+        $("#shareLink").value = "";
+        return;
+    }
+    
+    const url = buildShareUrl(state.exam);
+    $("#shareLink").value = url;
+    box.innerHTML = "";
+    
+    if (!window.QRCode) {
+        box.innerHTML = `<div class="qr-placeholder">${icon("info")}تعذر تحميل مكتبة QR. استخدم نسخ الرابط.</div>`;
+        return;
+    }
+    
+    try {
+        new QRCode(box, {
+            text: url,
+            width: 168,
+            height: 168,
+            colorDark: "#102f3e",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.L
+        });
+    } catch (e) {
+        box.innerHTML = `<div class="qr-placeholder">${icon("info")}بيانات الاختبار أطول من سعة رمز QR. استخدم زر «نسخ الرابط».</div>`;
+    }
+    
+    const local = !$("#publicBaseUrl").value.trim() && !/^https?:/i.test(location.protocol);
+    $("#shareNoteBox").classList.toggle("warn", local);
+    $("#shareNoteText").textContent = local ? "لن يعمل رمز QR على هاتف آخر أثناء فتح الملف محلياً. انشر الصفحة عبر HTTPS أو أدخل رابط الموقع العام أعلاه." : "عند مسح رمز QR بهاتف الطالب تُفتح صفحة الاختبار مباشرة بكامل الأسئلة والإعدادات.";
+}
+
+async function copyText(text){
+    if (!text) {
+        showToast("لا يوجد رابط لنسخه بعد.", "warning");
+        return;
+    }
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const t = document.createElement("textarea");
+            t.value = text;
+            t.style.position = "fixed";
+            t.style.opacity = "0";
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand("copy");
+            t.remove();
+        }
+        showToast("تم نسخ رابط الاختبار.");
+    } catch (e) {
+        showToast("تعذر النسخ التلقائي. حدّد الرابط وانسخه يدوياً.", "error");
+    }
+}
+
+function downloadQr(){
+    const canvas = $("#qrCode canvas"), img = $("#qrCode img");
+    const src = canvas ? canvas.toDataURL("image/png") : img?.src;
+    if (!src) {
+        showToast("رمز QR غير متاح حالياً.", "warning");
+        return;
+    }
+    const a = document.createElement("a");
+    a.href = src;
+    a.download = "arhaba-exam-qr.png";
+    a.click();
+}
+
+function openStudentPreview(){
+    const e = readExamFromUI();
+    if (!validateExam(e)) return;
+    state.exam = e;
+    state.activeExam = clone(e);
+    state.preview = true;
+    showStudentIntro();
+}
+
+function openStudentActual(){
+    if (!saveExam(false)) return;
+    const url = buildShareUrl(state.exam);
+    if (/^https?:/i.test(url)) {
+        const w = window.open(url, "_blank", "noopener");
+        if (!w) showToast("تعذر فتح نافذة جديدة. اسمح بالنوافذ المنبثقة أو انسخ الرابط.", "warning");
+    } else {
+        openStudentPreview();
+    }
+}
+
+function renderResults(){
+    const body = $("#resultsBody");
+    if (!state.results.length) {
+        body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:28px">لا توجد نتائج محفوظة بعد.</td></tr>`;
+        return;
+    }
+    const rows = [...state.results].sort((a,b) => new Date(b.date) - new Date(a.date));
+    body.innerHTML = rows.map(r => `<tr>
+        <td><div class="candidate-cell"><div class="candidate-avatar">${esc((r.name||"ط").trim().charAt(0))}</div><div><strong>${esc(r.name||"طالب")}</strong><span>${esc(r.seat||"—")}</span></div></div></td>
+        <td>${esc(r.examTitle||"—")}</td>
+        <td><strong>${formatNumber(r.score)} / ${formatNumber(r.total)}</strong></td>
+        <td>${formatNumber(r.percent)}%</td>
+        <td><span class="source-badge">${esc(r.source||"إلكتروني")}</span></td>
+        <td>${esc(formatDate(r.date))}</td>
+        <td><span class="score-pill ${r.passed?"pass":"fail"}">${r.passed?"ناجح":"لم يجتز"}</span></td>
+        <td><button class="icon-btn" data-print-result="${esc(r.id)}" title="طباعة">${icon("print","width:16px")}</button></td>
+    </tr>`).join("");
+}
+
+function exportResults(){
+    if (!state.results.length) {
+        showToast("لا توجد نتائج لتصديرها.", "warning");
+        return;
+    }
+    const rows = [
+        ["الطالب","رقم الجلوس","الاختبار","الدرجة","المجموع","النسبة","المصدر","التاريخ","الحالة"],
+        ...state.results.map(r => [r.name, r.seat, r.examTitle, r.score, r.total, r.percent, r.source, formatDate(r.date), r.passed?"ناجح":"لم يجتز"])
+    ];
+    const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v??"").replace(/"/g, '""') + '"').join(",")).join("\n");
+    downloadBlob(csv, "arhaba-results.csv", "text/csv;charset=utf-8");
+}
+
+function showTeacher(){
+    $("#teacherApp").hidden = false;
+    $("#studentApp").hidden = true;
+    if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+    }
+    state.session = null;
+}
+
+function showStudent(){
+    $("#teacherApp").hidden = true;
+    $("#studentApp").hidden = false;
+    window.scrollTo(0, 0);
+}
+
+function showStudentIntro(){
+    const e = state.activeExam;
+    if (!e) return;
+    showStudent();
+    $("#studentIntro").hidden = false;
+    $("#examRun").hidden = true;
+    $("#resultView").hidden = true;
+    $("#previewRibbon").hidden = !state.preview;
+    $("#introExamTitle").textContent = e.title;
+    $("#introSubject").textContent = e.subject || "اختبار إلكتروني";
+    $("#introTeacher").textContent = e.teacher || "—";
+    $("#introGrade").textContent = e.grade || "—";
+    $("#introDuration").textContent = formatNumber(e.duration) + " دقيقة";
+    $("#introCount").textContent = formatNumber(e.questions.length);
+    $("#introPoints").textContent = formatNumber(totalPoints(e));
+    $("#introPass").textContent = formatNumber(e.passScore) + "%";
+    $("#introInstructions").textContent = e.instructions || "اقرأ كل سؤال جيداً قبل اختيار الإجابة، ويمكنك استخدام خريطة الأسئلة للانتقال بين الأسئلة ومراجعة ما وضعت عليه علامة.";
+    $("#introDateWrap").textContent = e.date ? "تاريخ الاختبار: " + formatExamDate(e.date) : "";
+    $("#accessWrap").hidden = !e.accessCode;
+}
+
+function startExam(ev){
+    ev.preventDefault();
+    const e = state.activeExam;
+    const name = $("#candidateName").value.trim(), seat = $("#candidateSeat").value.trim();
+    if (!name || !seat) return;
+    if (e.accessCode && $("#accessCodeInput").value.trim() !== e.accessCode) {
+        showToast("رمز دخول الاختبار غير صحيح.", "error");
+        return;
+    }
+    let qs = e.questions.map(q => ({...q, options: q.options.map((text,i) => ({text, correct: i===q.correct}))}));
+    if (e.shuffleQ) shuffle(qs);
+    if (e.shuffleO) qs.forEach(q => shuffle(q.options));
+    state.session = {
+        exam: e, name, seat,
+        questions: qs,
+        answers: Array(qs.length).fill(null),
+        flagged: Array(qs.length).fill(false),
+        current: 0,
+        endsAt: Date.now() + e.duration * 60000,
+        finished: false
+    };
+    $("#studentIntro").hidden = true;
+    $("#resultView").hidden = true;
+    $("#examRun").hidden = false;
+    $("#examTitleSmall").textContent = e.title;
+    $("#examSubjectSmall").textContent = [e.subject, e.grade].filter(Boolean).join(" · ");
+    $("#examStudentLabel").textContent = name;
+    $("#examSeatLabel").textContent = "رقم الجلوس: " + seat;
+    renderQuestion();
+    updateTimer();
+    state.timerId = setInterval(updateTimer, 500);
+    window.scrollTo(0, 0);
+}
+
+function renderQuestion(){
+    const s = state.session;
+    if (!s) return;
+    const q = s.questions[s.current];
+    $("#questionCounter").textContent = `السؤال ${s.current+1} من ${s.questions.length}`;
+    $("#questionPoints").textContent = formatNumber(q.points) + " درجة";
+    $("#questionText").textContent = q.text;
+    $("#optionsList").innerHTML = q.options.map((o,i) => 
+        `<label class="student-option ${s.answers[s.current]===i?"selected":""}">
+            <input type="radio" name="studentOption" value="${i}" ${s.answers[s.current]===i?"checked":""}/>
+            <span class="student-option-letter">${LETTERS[i]}</span>
+            <span class="student-option-text">${esc(o.text)}</span>
+            <svg class="icon student-option-check"><use href="#i-check"/></svg>
+        </label>`
+    ).join("");
+    $("#flagBtn").classList.toggle("active", s.flagged[s.current]);
+    $("#prevBtn").disabled = s.current === 0;
+    $("#nextBtn").innerHTML = s.current === s.questions.length-1 ? `إنهاء المراجعة${icon("left")}` : `التالي${icon("left")}`;
+    renderPalette();
+}
+
+function renderPalette(){
+    const s = state.session, answered = s.answers.filter(a => a !== null).length;
+    $("#paletteGrid").innerHTML = s.questions.map((_,i) => 
+        `<button type="button" class="palette-number ${s.answers[i]!==null?"answered":""} ${i===s.current?"current":""} ${s.flagged[i]?"flagged":""}" data-q="${i}">${i+1}</button>`
+    ).join("");
+    $("#progressText").textContent = `${answered} / ${s.questions.length}`;
+    $("#paletteSummary").innerHTML = `تمت الإجابة عن <strong>${answered}</strong> من <strong>${s.questions.length}</strong> سؤالاً`;
+    $("#progressBar").style.width = (answered / s.questions.length * 100) + "%";
+}
+
+function updateTimer(){
+    const s = state.session;
+    if (!s || s.finished) return;
+    const left = Math.max(0, Math.ceil((s.endsAt - Date.now()) / 1000));
+    const m = Math.floor(left / 60), sec = left % 60;
+    $("#timerText").textContent = String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+    $("#timerBox").classList.toggle("warning", left <= 300 && left > 60);
+    $("#timerBox").classList.toggle("danger", left <= 60);
+    if (left <= 0) finishExam(true);
+}
+
+function finishExam(auto=false){
+    const s = state.session;
+    if (!s || s.finished) return;
+    if (!auto) {
+        const left = s.answers.filter(a => a === null).length;
+        if (!confirm(left ? `لديك ${left} سؤال دون إجابة. هل تريد تسليم الاختبار الآن؟` : "هل تريد تسليم الإجابات الآن؟")) return;
+    }
+    s.finished = true;
+    clearInterval(state.timerId);
+    state.timerId = null;
+    let earned = 0, correct = 0;
+    s.questions.forEach((q,i) => {
+        const a = s.answers[i];
+        if (a !== null && q.options[a]?.correct) {
+            earned += Number(q.points) || 1;
+            correct++;
+        }
+    });
+    const total = totalPoints(s.exam), percent = total ? earned / total * 100 : 0, passed = percent >= s.exam.passScore;
+    const r = {id:uid("result"), examId:s.exam.id, examTitle:s.exam.title, name:s.name, seat:s.seat, score:earned, total, correct, percent, passed, source:"إلكتروني", date:new Date().toISOString()};
+    state.lastResult = r;
+    state.lastSession = s;
+    state.session = null;
+    if (!state.preview) {
+        state.results.push(r);
+        safeSave(STORAGE_RESULTS, state.results);
+    }
+    renderStudentResult(r, s);
+}
+
+function renderStudentResult(r, s){
+    $("#examRun").hidden = true;
+    $("#studentIntro").hidden = true;
+    $("#resultView").hidden = false;
+    const showReview = s.exam.showAnswers;
+    $("#resultContent").innerHTML = `
+        <div class="card result-card">
+            <div class="result-hero">
+                <div class="result-icon ${r.passed?"":"fail"}">${icon(r.passed?"award":"info")}</div>
+                <h2>${r.passed?"أحسنت! لقد اجتزت الاختبار":"انتهى الاختبار"}</h2>
+                <p>${esc(r.name)} · ${esc(r.examTitle)}</p>
+                <div class="score-ring ${r.passed?"":"fail"}" style="--p:${Math.max(0,Math.min(100,r.percent))}">
+                    <div class="score-ring-content">
+                        <strong>${formatNumber(r.percent)}%</strong>
+                        <span>النتيجة النهائية</span>
+                    </div>
+                </div>
+                <div class="result-stats">
+                    <div class="result-stat">الدرجة: <strong>${formatNumber(r.score)} / ${formatNumber(r.total)}</strong></div>
+                    <div class="result-stat">إجابات صحيحة: <strong>${r.correct} / ${s.questions.length}</strong></div>
+                    <div class="result-stat">درجة النجاح: <strong>${formatNumber(s.exam.passScore)}%</strong></div>
+                </div>
+            </div>
+            <div class="result-body">
+                ${showReview ? `<h3>مراجعة الإجابات</h3><div class="review-list">${s.questions.map((q,i) => {
+                    const a = s.answers[i], ok = a !== null && q.options[a]?.correct, correctIndex = q.options.findIndex(o => o.correct);
+                    return `<div class="review-item ${ok?"correct":"wrong"}">
+                        <div class="review-item-head"><p>${i+1}. ${esc(q.text)}</p><span class="review-status ${ok?"correct":"wrong"}">${ok?"إجابة صحيحة":"غير صحيحة"}</span></div>
+                        <p class="review-answer">إجابتك: <strong>${a===null?"لم تتم الإجابة":esc(q.options[a].text)}</strong>${!ok?`<br>الإجابة الصحيحة: <strong>${esc(q.options[correctIndex]?.text||"—")}</strong>`:""}</p>
+                    </div>`;
+                }).join("")}</div>` : `<div class="instructions-box"><p>تم تسليم إجاباتك بنجاح. لم يُفعّل المعلم خيار عرض الإجابات الصحيحة.</p></div>`}
+                <div class="result-actions">
+                    <button class="btn btn-primary" data-print-current><svg class="icon"><use href="#i-print"/></svg>طباعة شهادة النتيجة</button>
+                    ${state.preview ? `<button class="btn btn-light" data-back-studio><svg class="icon"><use href="#i-right"/></svg>العودة للوحة المعلم</button>` : ""}
+                </div>
+            </div>
+        </div>`;
+    window.scrollTo(0, 0);
+}
+
+function printResult(r){
+    if (!r) return;
+    $("#printRoot").innerHTML = `<div class="result-print-sheet">
+        <div class="result-print-header"><h1>مدرسة أرحابا الثانوية الشاملة للبنين</h1><p>مديرية التربية والتعليم للواء المزار الشمالي</p><p>منصة الاختبارات الإلكترونية</p></div>
+        <h2 class="result-print-title">شهادة نتيجة اختبار</h2>
+        <div class="result-print-info">
+            <div><strong>عنوان الاختبار:</strong> ${esc(r.examTitle)}</div>
+            <div><strong>تاريخ الاختبار:</strong> ${esc(formatDate(r.date))}</div>
+            <div><strong>اسم الطالب:</strong> ${esc(r.name)}</div>
+            <div><strong>رقم الجلوس:</strong> ${esc(r.seat||"—")}</div>
+        </div>
+        <div class="result-print-score"><strong>${formatNumber(r.percent)}%</strong><div>${r.passed?"ناجح":"لم يجتز"}</div></div>
+        <table class="result-print-details">
+            <tr><th>الدرجة المكتسبة</th><td>${formatNumber(r.score)}</td><th>مجموع الدرجات</th><td>${formatNumber(r.total)}</td></tr>
+            <tr><th>مصدر التصحيح</th><td colspan="3">${esc(r.source)}</td></tr>
+        </table>
+        <div class="result-print-footer"><span>توقيع المعلم</span><span>ختم المدرسة</span></div>
+    </div>`;
+    window.print();
+}
+
+function getOmrExam(){
+    const e = readExamFromUI();
+    if (!validateExam(e)) return null;
+    state.exam = e;
+    if (e.questions.length > 30) showToast("ورقة OMR تدعم 30 سؤالاً في الصفحة؛ سيتم استخدام أول 30 سؤالاً.", "warning");
+    return {...e, questions: e.questions.slice(0, 30)};
+}
+
+function qrDataUrl(text, size=100){
+    const tmp = document.createElement("div");
+    tmp.style.cssText = "position:fixed;left:-10000px;top:0";
+    document.body.appendChild(tmp);
+    try {
+        new QRCode(tmp, {text, width:size, height:size, correctLevel: QRCode.CorrectLevel.M});
+        const c = tmp.querySelector("canvas");
+        return c ? c.toDataURL("image/png") : tmp.querySelector("img")?.src || "";
+    } catch (e) {
+        return "";
+    } finally {
+        setTimeout(() => tmp.remove(), 0);
+    }
+}
+
+function printOmrSheet(){
+    const e = getOmrExam();
+    if (!e) return;
+    const qr = qrDataUrl(`ARHABA-OMR2|${e.id}|0`, 110);
+    const cols = [e.questions.slice(0, 15), e.questions.slice(15, 30)];
+    const colHtml = (qs, col) => {
+        let rows = "";
+        for (let r = 0; r < 15; r++) {
+            const q = qs[r], num = col === 0 ? r + 1 : r + 16;
+            rows += `<div class="omr-q"><span class="omr-qnum">${q ? num : ""}</span><div class="omr-bubbles">${q ? LETTERS.map(l => `<span class="omr-bubble">${l}</span>`).join("") : ""}</div></div>`;
+        }
+        return rows;
+    };
+    $("#printRoot").innerHTML = `<div class="omr-sheet">
+        <i class="reg-mark tl"></i><i class="reg-mark tr"></i><i class="reg-mark bl"></i><i class="reg-mark br"></i>
+        <div class="omr-head">${qr ? `<div class="omr-sheet-qr"><img src="${qr}" alt=""/></div><div class="omr-sheet-code">${esc(e.id)}</div>` : ""}
+            <h1>مدرسة أرحابا الثانوية الشاملة للبنين</h1>
+            <h2>مديرية التربية والتعليم للواء المزار الشمالي</h2>
+            <h3>${esc(e.title)}</h3>
+            <p>${esc([e.subject, e.grade, e.teacher].filter(Boolean).join(" · "))}</p>
+        </div>
+        <div class="omr-student">
+            <div class="omr-student-row"><span>اسم الطالب:</span><span class="omr-write-line"></span><span>رقم الجلوس:</span><span class="omr-write-line omr-seat-line"></span></div>
+            <div class="omr-student-row"><span>التاريخ:</span><span class="omr-write-line"></span><span>توقيع الطالب:</span><span class="omr-write-line"></span></div>
+        </div>
+        <div class="omr-instructions"><span>ظلّل دائرة واحدة فقط لكل سؤال بقلم أزرق أو أسود داكن.</span><span>لا تطوِ الورقة ولا تكتب على علامات الزوايا.</span></div>
+        <div class="omr-answers">
+            <div class="omr-col first">${colHtml(cols[0], 0)}</div>
+            <div class="omr-col second">${colHtml(cols[1], 1)}</div>
+        </div>
+        <div class="omr-footer">
+            <div>عدد الأسئلة: ${e.questions.length} · مجموع الدرجات: ${formatNumber(totalPoints(e))}</div>
+            <div class="omr-signature"><span>توقيع المعلم</span></div>
+        </div>
+    </div>`;
+    setTimeout(() => window.print(), 100);
+}
+
+function isEmbedded() {
+    try { return window.self !== window.top } catch(e) { return true }
+}
+
+function setScanStatus(message, type="") {
+    const el = $("#scanStatus");
+    el.className = "scan-status" + (type ? " " + type : "");
+    $("#scanStatusText").textContent = message;
+}
+
+function setScanProgress(value, visible=true) {
+    $("#scanProgressWrap").hidden = !visible;
+    $("#scanProgressBar").style.width = Math.max(0, Math.min(100, value)) + "%";
+}
+
+function cameraErrorMessage(err) {
+    const name = err?.name || "";
+    if (name === "InsecureContextError") return "الكاميرا المباشرة لا تعمل على روابط HTTP غير الآمنة. انشر الموقع عبر HTTPS، أو استخدم زر «تصوير بكاميرا الهاتف»، أو ارفع صورة الورقة.";
+    if (name === "NotAllowedError" || name === "PermissionDeniedError") return "تم رفض إذن الكاميرا. افتح إعدادات الموقع في المتصفح واسمح بالكاميرا ثم أعد المحاولة.";
+    if (name === "NotFoundError" || name === "DevicesNotFoundError") return "لم يتم العثور على كاميرا في هذا الجهاز.";
+    if (name === "NotReadableError" || name === "TrackStartError") return "الكاميرا مشغولة أو يستخدمها تطبيق آخر.";
+    if (name === "OverconstrainedError") return "إعدادات الكاميرا المطلوبة غير متاحة.";
+    if (name === "SecurityError") return "المتصفح منع فتح الكاميرا بسبب سياسة الأمان.";
+    if (name === "NotSupportedError") return "هذا المتصفح لا يوفّر الكاميرا المباشرة.";
+    return "تعذر فتح الكاميرا. تأكد من منح الإذن واستخدام HTTPS، أو استخدم تصوير الهاتف ورفع الصورة.";
+}
+
+function stopCamera() {
+    if (state.stream) {
+        state.stream.getTracks().forEach(t => t.stop());
+        state.stream = null;
+    }
+    const v = $("#omrVideo");
+    if (v) {
+        try { v.pause() } catch(e) {}
+        v.srcObject = null;
+    }
+    const b = $("#captureScanBtn");
+    if (b) b.disabled = true;
+}
+
+function resetScannerView() {
+    const v = $("#omrVideo");
+    v.hidden = true;
+    $("#scannerPlaceholder").hidden = false;
+    $("#scanGuide").hidden = true;
+    $("#switchCameraBtn").hidden = true;
+    $("#captureScanBtn").disabled = true;
+    $("#openStandaloneBtn").hidden = true;
+    setScanProgress(0, false);
+}
+
+function openScanner() {
+    const e = getOmrExam();
+    if (!e) return;
+    state.currentOmrExam = e;
+    resetScannerView();
+    openModal("omrModal");
+    setScanStatus("اضغط «تشغيل الكاميرا المباشرة». إذا لم تعمل على هاتفك، استخدم «تصوير بكاميرا الهاتف».", "warning");
+    if (!window.isSecureContext && location.protocol !== "file:") setScanStatus("تنبيه: هذه الصفحة ليست في سياق آمن HTTPS. الكاميرا المباشرة غالباً لن تعمل.", "warning");
+    if (isEmbedded()) $("#openStandaloneBtn").hidden = false;
+}
+
+async function startCamera() {
+    if (state.startingCamera) return;
+    state.startingCamera = true;
+    const btn = $("#startCameraBtn");
+    btn.disabled = true;
+    stopCamera();
+    const video = $("#omrVideo");
+    video.hidden = true;
+    $("#scannerPlaceholder").hidden = false;
+    $("#scanGuide").hidden = true;
+    $("#scannerPlaceholder").querySelector("strong").textContent = "جارٍ طلب إذن الكاميرا...";
+    setScanStatus("جارٍ طلب إذن الكاميرا. اختر «سماح» إذا ظهرت رسالة المتصفح.");
+    
+    try {
+        if (!window.isSecureContext && location.protocol !== "file:") {
+            const e = new Error("insecure");
+            e.name = "InsecureContextError";
+            throw e;
+        }
+        if (!navigator.mediaDevices?.getUserMedia) {
+            const e = new Error("unsupported");
+            e.name = "NotSupportedError";
+            throw e;
+        }
+        
+        const attempts = [
+            {audio:false, video:{facingMode:{ideal:state.facingMode}, width:{ideal:1920}, height:{ideal:1080}}},
+            {audio:false, video:{facingMode:{ideal:state.facingMode}, width:{ideal:1280}, height:{ideal:720}}},
+            {audio:false, video:{facingMode:state.facingMode}},
+            {audio:false, video:true}
+        ];
+        
+        let stream = null, lastError = null;
+        for (const constraints of attempts) {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia(constraints);
+                break;
+            } catch(err) {
+                lastError = err;
+                if (["NotAllowedError", "SecurityError", "NotFoundError", "NotReadableError"].includes(err.name)) break;
+            }
+        }
+        
+        if (!stream) throw lastError || new Error("camera failed");
+        
+        state.stream = stream;
+        video.srcObject = stream;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.setAttribute("autoplay", "");
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        video.hidden = false;
+        $("#scannerPlaceholder").hidden = true;
+        $("#scanGuide").hidden = false;
+        
+        await new Promise(resolve => {
+            let done = false;
+            const finish = () => { if (!done) { done = true; resolve() } };
+            video.addEventListener("loadedmetadata", finish, {once:true});
+            setTimeout(finish, 4500);
+        });
+        
+        if (!video.videoWidth) {
+            const e = new Error("no video frames");
+            e.name = "NotReadableError";
+            throw e;
+        }
+        
+        try {
+            await video.play();
+        } catch(playError) {
+            if (playError.name === "NotAllowedError") {
+                setScanStatus("تم فتح الكاميرا لكن المتصفح منع التشغيل التلقائي. اضغط على نافذة الفيديو لبدء العرض.", "warning");
+                video.controls = true;
+                video.addEventListener("click", async () => {
+                    try { await video.play(); video.controls = false } catch(e) {}
+                }, {once:true});
+            } else {
+                throw playError;
+            }
+        }
+        
+        $("#switchCameraBtn").hidden = false;
+        $("#captureScanBtn").disabled = false;
+        
+        stream.getVideoTracks()[0]?.addEventListener("ended", () => {
+            setScanStatus("توقف بث الكاميرا. أعد تشغيلها أو استخدم تصوير الهاتف.", "warning");
+            $("#captureScanBtn").disabled = true;
+        });
+        
+        setScanStatus("الكاميرا تعمل الآن. اجعل الورقة داخل الإطار واضغط «التقاط وقراءة».", "success");
+    } catch(err) {
+        console.error("Camera error:", err);
+        stopCamera();
+        video.hidden = true;
+        $("#scannerPlaceholder").hidden = false;
+        $("#scanGuide").hidden = true;
+        $("#scannerPlaceholder").querySelector("strong").textContent = "تعذر تشغيل الكاميرا المباشرة";
+        let message = cameraErrorMessage(err);
+        if (isEmbedded()) {
+            message += " الصفحة ظاهرة داخل إطار مضمّن؛ افتحها في نافذة مستقلة لأن الإطار قد يحجب إذن الكاميرا.";
+            $("#openStandaloneBtn").hidden = false;
+        }
+        setScanStatus(message, "error");
+    } finally {
+        state.startingCamera = false;
+        btn.disabled = false;
+    }
+}
+
+function captureFromCamera() {
+    const v = $("#omrVideo");
+    if (!state.stream || v.readyState < 2 || !v.videoWidth) {
+        showToast("الكاميرا ليست جاهزة بعد.", "warning");
+        return;
+    }
+    const c = document.createElement("canvas");
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    c.getContext("2d").drawImage(v, 0, 0);
+    stopCamera();
+    setScanStatus("تمت الصورة. جارٍ تحليل الورقة...");
+    processScanCanvas(c);
+}
+
+async function fileToCanvas(file) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        showToast("يرجى اختيار ملف صورة صالح.", "error");
+        return;
+    }
+    setScanStatus("جارٍ تحميل الصورة وتجهيزها للقراءة...");
+    setScanProgress(15);
+    const url = URL.createObjectURL(file);
+    try {
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = () => reject(new Error("image load failed"));
+            img.src = url;
+        });
+        const max = 1800, scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        await processScanCanvas(c);
+    } catch(e) {
+        setScanStatus("تعذر قراءة ملف الصورة. جرّب صورة JPG أو PNG أخرى.", "error");
+        setScanProgress(0, false);
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+function detectQr(canvas) {
+    if (!window.jsQR) return null;
+    const scale = Math.min(1, 1100 / Math.max(canvas.width, canvas.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(canvas.width * scale);
+    c.height = Math.round(canvas.height * scale);
+    const ctx = c.getContext("2d", {willReadFrequently: true});
+    ctx.drawImage(canvas, 0, 0, c.width, c.height);
+    try {
+        return jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, {inversionAttempts: "attemptBoth"});
+    } catch(e) {
+        return null;
+    }
+}
+
+function findRegistrationMarks(canvas) {
+    const w = 520, h = Math.round(canvas.height / canvas.width * w);
+    if (h < 300 || h > 1200) return null;
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d", {willReadFrequently: true});
+    ctx.drawImage(canvas, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const gray = new Uint8Array(w * h);
+    const visited = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) gray[i] = (data[i*4] * .299 + data[i*4+1] * .587 + data[i*4+2] * .114) | 0;
+    
+    const candidates = [], minDim = Math.min(w, h);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const start = y * w + x;
+        if (visited[start] || gray[start] > 85) continue;
+        let stack = [start];
+        visited[start] = 1;
+        let count = 0, minX = x, maxX = x, minY = y, maxY = y;
+        while (stack.length) {
+            const p = stack.pop(), px = p % w, py = (p / w) | 0;
+            count++;
+            if (px < minX) minX = px;
+            if (px > maxX) maxX = px;
+            if (py < minY) minY = py;
+            if (py > maxY) maxY = py;
+            const ns = [p-1, p+1, p-w, p+w];
+            for (const n of ns) {
+                if (n < 0 || n >= w*h || visited[n] || gray[n] > 85) continue;
+                const nx = n % w;
+                if (Math.abs(nx - px) > 1) continue;
+                visited[n] = 1;
+                stack.push(n);
+            }
+        }
+        const bw = maxX - minX + 1, bh = maxY - minY + 1, fill = count / (bw * bh);
+        if (bw >= minDim*.008 && bw <= minDim*.075 && bh >= minDim*.008 && bh <= minDim*.075 && bw/bh > .6 && bw/bh < 1.65 && fill > .62) candidates.push({x: (minX+maxX)/2, y: (minY+maxY)/2, area: count});
+    }
+    if (!candidates.length) return null;
+    const specs = {
+        tl: {x:.038*w, y:.027*h, test:p => p.x < .4*w && p.y < .32*h},
+        tr: {x:.962*w, y:.027*h, test:p => p.x > .6*w && p.y < .32*h},
+        bl: {x:.038*w, y:.973*h, test:p => p.x < .4*w && p.y > .68*h},
+        br: {x:.962*w, y:.973*h, test:p => p.x > .6*w && p.y > .68*h}
+    };
+    const marks = {};
+    for (const [key, s] of Object.entries(specs)) {
+        const list = candidates.filter(s.test);
+        if (!list.length) return null;
+        list.sort((a,b) => Math.hypot(a.x-s.x, a.y-s.y) - Math.hypot(b.x-s.x, b.y-s.y));
+        marks[key] = {x: list[0].x/w * canvas.width, y: list[0].y/h * canvas.height};
+    }
+    return marks;
+}
+
+function readOmrFromCanvas(canvas, count) {
+    const found = findRegistrationMarks(canvas);
+    let marks = found, aligned = !!found;
+    if (!marks) {
+        const w = canvas.width, h = canvas.height;
+        marks = {tl:{x:.038*w,y:.027*h}, tr:{x:.962*w,y:.027*h}, bl:{x:.038*w,y:.973*h}, br:{x:.962*w,y:.973*h}};
+    }
+    const maxW = 1100, scale = Math.min(1, maxW / canvas.width);
+    const w = Math.round(canvas.width * scale), h = Math.round(canvas.height * scale);
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d", {willReadFrequently: true});
+    ctx.drawImage(canvas, 0, 0, w, h);
+    const pixels = ctx.getImageData(0, 0, w, h).data;
+    
+    const m = {};
+    for (const k of Object.keys(marks)) m[k] = {x: marks[k].x * scale, y: marks[k].y * scale};
+    
+    const lerp = (a,b,t) => a + (b-a) * t;
+    const mapPoint = (xmm, ymm) => {
+        const u = (xmm - 8) / 194, v = (ymm - 8) / 281;
+        const top = {x: lerp(m.tl.x, m.tr.x, u), y: lerp(m.tl.y, m.tr.y, u)};
+        const bottom = {x: lerp(m.bl.x, m.br.x, u), y: lerp(m.bl.y, m.br.y, u)};
+        return {x: lerp(top.x, bottom.x, v), y: lerp(top.y, bottom.y, v)};
+    };
+    
+    const rx = Math.max(2, Math.hypot(m.tr.x - m.tl.x, m.tr.y - m.tl.y) / 194 * 2.1);
+    const ry = Math.max(2, Math.hypot(m.bl.x - m.tl.x, m.bl.y - m.tl.y) / 281 * 2.1);
+    
+    function darkness(xmm, ymm) {
+        const p = mapPoint(xmm, ymm);
+        let sum = 0, n = 0;
+        for (let dy = -ry; dy <= ry; dy += 1.5) for (let dx = -rx; dx <= rx; dx += 1.5) {
+            if ((dx*dx)/(rx*rx) + (dy*dy)/(ry*ry) > 1) continue;
+            const x = Math.round(p.x + dx), y = Math.round(p.y + dy);
+            if (x < 0 || y < 0 || x >= w || y >= h) continue;
+            const i = (y*w + x) * 4;
+            const g = pixels[i] * .299 + pixels[i+1] * .587 + pixels[i+2] * .114;
+            sum += Math.max(0, Math.min(1, (238 - g) / 238));
+            n++;
+        }
+        return n ? sum / n : 0;
+    }
+    
+    const answers = [];
+    for (let i = 0; i < Math.min(count, 30); i++) {
+        const col = i < 15 ? 0 : 1, row = i % 15, rightOffset = col === 0 ? 15 : 109;
+        const vals = [0,1,2,3].map(opt => {
+            const rightCenter = rightOffset + 8 + 2.7 + opt * 6.8;
+            return darkness(210 - rightCenter, 91 + row * 9 + 4.5);
+        });
+        const order = [0,1,2,3].sort((a,b) => vals[b] - vals[a]);
+        answers.push(vals[order[0]] > .22 ? order[0] : null);
+    }
+    return {answers, aligned};
+}
+
+function processScanCanvas(canvas) {
+    setScanProgress(30);
+    const qr = detectQr(canvas);
+    setScanProgress(50);
+    
+    if (qr) {
+        setScanStatus("تم قراءة رمز QR بنجاح! جارٍ تحميل بيانات الاختبار...");
+        try {
+            const data = JSON.parse(qr.data);
+            if (data.id) {
+                const exam = state.exams[data.id] || state.exam;
+                if (exam && exam.id === data.id) {
+                    state.currentOmrExam = exam;
+                }
+            }
+        } catch(e) {}
+    } else {
+        setScanStatus("تعذر قراءة رمز QR. سأحاول قراءة الفقاعات مباشرة...");
+    }
+    
+    setScanProgress(70);
+    const count = state.currentOmrExam?.questions.length || 0;
+    const {answers, aligned} = readOmrFromCanvas(canvas, count);
+    setScanProgress(100);
+    
+    if (!count) {
+        setScanStatus("لم يتم العثور على اختبار محمّل. احفظ اختبارك أولاً ثم اطبع الورقة.", "error");
+        return;
+    }
+    
+    const exam = state.currentOmrExam;
+    const result = {answers, examId: exam.id, examTitle: exam.title, aligned};
+    state.pendingScan = result;
+    setScanStatus(`تم تحليل الورقة بنجاح. ${aligned ? "تمت محاذاة الورقة تلقائياً." : "لم يتم العثور على علامات الزوايا، تم استخدام تقدير تقريبي."}`, aligned ? "success" : "warning");
+    
+    setTimeout(() => openVerifyModal(result, exam), 600);
+}
+
+function openVerifyModal(result, exam) {
+    const qs = exam.questions;
+    $("#verifyBody").innerHTML = `
+        <div class="verify-layout">
+            <div class="verify-fields">
+                <div class="verify-exam-name">${esc(exam.title)}</div>
+                <div class="field"><label>اسم الطالب</label><input class="input" id="verifyName" placeholder="اسم الطالب"></div>
+                <div class="field"><label>رقم الجلوس</label><input class="input" id="verifySeat" placeholder="رقم الجلوس"></div>
+                <button class="btn btn-primary btn-block" id="verifySubmitBtn" type="button"><svg class="icon"><use href="#i-check"/></svg>اعتماد وحفظ النتيجة</button>
+            </div>
+            <div>
+                <h3 style="margin:0 0 12px;color:var(--navy)">الإجابات المقروءة</h3>
+                <div class="answers-verify-grid">
+                    ${qs.map((q, i) => `<div class="verify-answer-row">
+                        <span>${i+1}</span>
+                        <select data-q="${i}">
+                            <option value="">لم يتم التظليل</option>
+                            ${q.options.map((o, j) => `<option value="${j}" ${result.answers[i] === j ? "selected" : ""}>${LETTERS[j]}) ${esc(o)}</option>`).join("")}
+                        </select>
+                    </div>`).join("")}
+                </div>
+            </div>
+        </div>`;
+    
+    $("#verifyModal").hidden = false;
+    document.body.classList.add("modal-open");
+    
+    $("#verifySubmitBtn").onclick = () => {
+        const name = $("#verifyName").value.trim(), seat = $("#verifySeat").value.trim();
+        if (!name || !seat) {
+            showToast("يرجى إدخال اسم الطالب ورقم الجلوس.", "warning");
+            return;
+        }
+        
+        const finalAnswers = [...result.answers];
+        $$("select[data-q]").forEach(sel => {
+            const idx = Number(sel.dataset.q);
+            finalAnswers[idx] = sel.value === "" ? null : Number(sel.value);
+        });
+        
+        let earned = 0, correct = 0;
+        qs.forEach((q, i) => {
+            if (finalAnswers[i] !== null && finalAnswers[i] === q.correct) {
+                earned += Number(q.points) || 1;
+                correct++;
+            }
+        });
+        
+        const total = totalPoints(exam), percent = total ? earned / total * 100 : 0, passed = percent >= exam.passScore;
+        const r = {id:uid("result"), examId:exam.id, examTitle:exam.title, name, seat, score:earned, total, correct, percent, passed, source:"ورقي (OMR)", date:new Date().toISOString()};
+        
+        state.results.push(r);
+        safeSave(STORAGE_RESULTS, state.results);
+        state.pendingScan = null;
+        
+        closeModal("verifyModal");
+        renderResults();
+        showToast("تم حفظ النتيجة بنجاح.");
+    };
+}
+
+// Event Listeners
+document.addEventListener("DOMContentLoaded", () => {
+    // Load saved data
+    state.exam = safeLoad(STORAGE_EXAM, blankExam());
+    state.exams = safeLoad(STORAGE_EXAMS, {});
+    state.results = safeLoad(STORAGE_RESULTS, []);
+    
+    fillSettingsForm(state.exam);
+    renderQuestionEditors();
+    updateSummary();
+    renderResults();
+    
+    // Scroll navigation
+    $$("[data-scroll]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const target = $("#" + btn.dataset.scroll);
+            if (target) target.scrollIntoView({behavior: "smooth", block: "start"});
+            $$(".nav-link").forEach(l => l.classList.remove("active"));
+            btn.classList.add("active");
+        });
+    });
+    
+    // Save exam
+    $("#saveExamBtn").addEventListener("click", () => saveExam(true));
+    
+    // Add question
+    const addQuestion = () => {
+        state.exam.questions.push(emptyQuestion());
+        renderQuestionEditors();
+        updateSummary();
+        setDirty();
+    };
+    $("#addQuestionBtn").addEventListener("click", addQuestion);
+    $("#addQuestionBtn2").addEventListener("click", addQuestion);
+    
+    // Delete question
+    $("#questionEditors").addEventListener("click", e => {
+        const del = e.target.closest("[data-delete]");
+        if (del) {
+            state.exam.questions.splice(Number(del.dataset.delete), 1);
+            renderQuestionEditors();
+            updateSummary();
+            setDirty();
+        }
+    });
+    
+    // Input changes trigger dirty state
+    $$("input, textarea, select").forEach(el => {
+        el.addEventListener("input", setDirty);
+    });
+    
+    // Export exam
+    $("#exportExamBtn").addEventListener("click", () => {
+        const e = readExamFromUI();
+        const json = JSON.stringify(e, null, 2);
+        downloadBlob(json, `${e.title || "exam"}.json`, "application/json");
+    });
+    
+    // Import exam
+    $("#importExamBtn").addEventListener("click", () => $("#importFile").click());
+    $("#importFile").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            try {
+                const data = JSON.parse(ev.target.result);
+                state.exam = normalizeExam(data);
+                fillSettingsForm(state.exam);
+                renderQuestionEditors();
+                updateSummary();
+                showToast("تم استيراد الاختبار بنجاح.");
+            } catch(err) {
+                showToast("ملف الاختبار غير صالح.", "error");
+            }
+        };
+        reader.readAsText(file);
+    });
+    
+    // Reset exam
+    $("#resetExamBtn").addEventListener("click", () => {
+        if (confirm("هل تريد تفريغ النموذج بالكامل؟")) {
+            state.exam = blankExam();
+            fillSettingsForm(state.exam);
+            renderQuestionEditors();
+            updateSummary();
+            setDirty();
+        }
+    });
+    
+    // Preview
+    $("#headerPreviewBtn").addEventListener("click", openStudentPreview);
+    $("#heroSetupBtn").addEventListener("click", () => $("#setup").scrollIntoView({behavior: "smooth"}));
+    $("#previewBtn").addEventListener("click", openStudentPreview);
+    
+    // Share
+    $("#copyLinkBtn").addEventListener("click", () => copyText($("#shareLink").value));
+    $("#copyLinkBtn2").addEventListener("click", () => copyText($("#shareLink").value));
+    $("#downloadQrBtn").addEventListener("click", downloadQr);
+    $("#openStudentLinkBtn").addEventListener("click", openStudentActual);
+    
+    // OMR
+    $("#printSheetBtn").addEventListener("click", printOmrSheet);
+    $("#scanSheetBtn").addEventListener("click", openScanner);
+    $("#manualSheetBtn").addEventListener("click", () => {
+        const e = getOmrExam();
+        if (!e) return;
+        state.currentOmrExam = e;
+        openVerifyModal({answers: Array(e.questions.length).fill(null), aligned: false}, e);
+    });
+    
+    // Scanner
+    $("#startCameraBtn").addEventListener("click", startCamera);
+    $("#switchCameraBtn").addEventListener("click", () => {
+        state.facingMode = state.facingMode === "environment" ? "user" : "environment";
+        startCamera();
+    });
+    $("#captureScanBtn").addEventListener("click", captureFromCamera);
+    $("#phoneCameraBtn").addEventListener("click", () => $("#cameraCaptureInput").click());
+    $("#cameraCaptureInput").addEventListener("change", e => {
+        if (e.target.files[0]) fileToCanvas(e.target.files[0]);
+    });
+    $("#uploadImageBtn").addEventListener("click", () => $("#sheetImageInput").click());
+    $("#sheetImageInput").addEventListener("change", e => {
+        if (e.target.files[0]) fileToCanvas(e.target.files[0]);
+    });
+    $("#openStandaloneBtn").addEventListener("click", () => window.open(location.href, "_blank"));
+    
+    // Modal close
+    $$("[data-close]").forEach(el => {
+        el.addEventListener("click", () => closeModal(el.dataset.close));
+    });
+    
+    // Results
+    $("#exportResultsBtn").addEventListener("click", exportResults);
+    $("#clearResultsBtn").addEventListener("click", () => {
+        if (confirm("هل تريد مسح جميع النتائج؟")) {
+            state.results = [];
+            safeSave(STORAGE_RESULTS, state.results);
+            renderResults();
+            showToast("تم مسح السجل.");
+        }
+    });
+    
+    // Results table actions
+    $("#resultsBody").addEventListener("click", e => {
+        const btn = e.target.closest("[data-print-result]");
+        if (btn) {
+            const r = state.results.find(r => r.id === btn.dataset.printResult);
+            if (r) printResult(r);
+        }
+    });
+    
+    // Student form
+    $("#candidateForm").addEventListener("submit", startExam);
+    
+    // Back to studio
+    $("#backToStudioBtn").addEventListener("click", showTeacher);
+    
+    // Exam navigation
+    $("#prevBtn").addEventListener("click", () => {
+        if (state.session && state.session.current > 0) {
+            state.session.current--;
+            renderQuestion();
+        }
+    });
+    
+    $("#nextBtn").addEventListener("click", () => {
+        if (state.session) {
+            if (state.session.current === state.session.questions.length - 1) {
+                finishExam(false);
+            } else {
+                state.session.current++;
+                renderQuestion();
+            }
+        }
+    });
+    
+    // Option selection
+    $("#optionsList").addEventListener("change", e => {
+        if (e.target.name === "studentOption" && state.session) {
+            state.session.answers[state.session.current] = Number(e.target.value);
+            renderQuestion();
+        }
+    });
+    
+    // Flag
+    $("#flagBtn").addEventListener("click", () => {
+        if (state.session) {
+            state.session.flagged[state.session.current] = !state.session.flagged[state.session.current];
+            renderQuestion();
+        }
+    });
+    
+    // Palette navigation
+    $("#paletteGrid").addEventListener("click", e => {
+        const btn = e.target.closest("[data-q]");
+        if (btn && state.session) {
+            state.session.current = Number(btn.dataset.q);
+            renderQuestion();
+        }
+    });
+    
+    // Submit exam
+    $("#submitExamBtn").addEventListener("click", () => finishExam(false));
+    
+    // Result actions
+    $("#resultContent").addEventListener("click", e => {
+        if (e.target.closest("[data-print-current]")) {
+            if (state.lastResult) printResult(state.lastResult);
+        }
+        if (e.target.closest("[data-back-studio]")) {
+            showTeacher();
+            fillSettingsForm(state.exam);
+            renderQuestionEditors();
+            updateSummary();
+        }
+    });
+    
+    // Check URL hash for exam loading (THIS IS THE KEY FIX)
+    function loadExamFromHash() {
+        const hash = window.location.hash;
+        if (hash && hash.includes("exam=")) {
+            try {
+                // Extract the exam payload from hash
+                const examData = hash.split("exam=")[1];
+                if (examData) {
+                    const exam = decodeExamPayload(examData);
+                    if (exam && exam.questions.length > 0) {
+                        state.activeExam = exam;
+                        state.exam = exam;
+                        state.preview = false;
+                        showStudentIntro();
+                        return true;
+                    }
+                }
+            } catch(err) {
+                console.error("Error loading exam from hash:", err);
+                // Show error in student view
+                showToast("رابط الاختبار غير صالح أو تالف.", "error");
+            }
+        }
+        return false;
+    }
+    
+    // Try to load exam from hash on page load
+    if (!loadExamFromHash()) {
+        // No exam in hash, show teacher view
+        showTeacher();
+    }
+    
+    // Listen for hash changes
+    window.addEventListener("hashchange", () => {
+        loadExamFromHash();
+    });
+});
+</script>
+</body>
+</html>
